@@ -13,6 +13,54 @@
       "difficulty": 1
     },
     {
+      "statement": "¿Cuál es la moneda oficial de la República Argentina?",
+      "options": ["Dólar austral", "Real argentino", "Peso argentino", "Sol platense"],
+      "correctOptionIndex": 2,
+      "difficulty": 1
+    },
+    {
+      "statement": "¿Qué idioma oficial se habla en Argentina?",
+      "options": ["Español", "Portugués", "Italiano", "Francés"],
+      "correctOptionIndex": 0,
+      "difficulty": 1
+    },
+    {
+      "statement": "¿Cuál es el baile y género musical más emblemático de Buenos Aires?",
+      "options": ["Salsa", "Tango", "Flamenco", "Bossa nova"],
+      "correctOptionIndex": 1,
+      "difficulty": 1
+    },
+    {
+      "statement": "¿En qué continente está ubicada la República Argentina?",
+      "options": ["Europa", "América Central", "América del Sur", "Oceanía"],
+      "correctOptionIndex": 2,
+      "difficulty": 1
+    },
+    {
+      "statement": "¿Qué dulce tradicional argentino se elabora cocinando leche y azúcar?",
+      "options": ["Dulce de leche", "Mazapán", "Turrón de maní", "Crema catalana"],
+      "correctOptionIndex": 0,
+      "difficulty": 1
+    },
+    {
+      "statement": "¿Cuál es el deporte más popular en Argentina?",
+      "options": ["Béisbol", "Hockey sobre hielo", "Críquet", "Fútbol"],
+      "correctOptionIndex": 3,
+      "difficulty": 1
+    },
+    {
+      "statement": "¿Sobre qué avenida porteña se encuentra ubicado el Obelisco?",
+      "options": ["Avenida Rivadavia", "Avenida 9 de Julio", "Avenida Cabildo", "Avenida Santa Fe"],
+      "correctOptionIndex": 1,
+      "difficulty": 1
+    },
+    {
+      "statement": "¿Cuál es la flor nacional de la República Argentina?",
+      "options": ["Rosa mosqueta", "Girasol", "Flor del ceibo", "Orquídea"],
+      "correctOptionIndex": 2,
+      "difficulty": 1
+    },
+    {
       "statement": "¿Qué infusión tradicional argentina se toma con bombilla?",
       "options": ["Té verde", "Mate", "Café turco", "Tereré de café"],
       "correctOptionIndex": 1,
@@ -21,6 +69,54 @@
     {
       "statement": "¿En qué fecha se celebra el Día de la Independencia en Argentina?",
       "options": ["25 de Mayo", "20 de Junio", "9 de Julio", "17 de Agosto"],
+      "correctOptionIndex": 2,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿Qué cordillera forma el límite natural entre Argentina y Chile?",
+      "options": ["Cordillera de los Andes", "Sierra de la Ventana", "Montes Apalaches", "Pirineos"],
+      "correctOptionIndex": 0,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿Cuál es la ciudad capital de la provincia de Córdoba?",
+      "options": ["Villa Carlos Paz", "Río Cuarto", "Villa María", "Córdoba"],
+      "correctOptionIndex": 3,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿Qué comida típica argentina consiste en una masa rellena cerrada con repulgue?",
+      "options": ["Taco", "Empanada", "Arepa", "Ceviche"],
+      "correctOptionIndex": 1,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿En qué fecha se conmemora la Revolución de Mayo en Argentina?",
+      "options": ["9 de Julio", "20 de Junio", "25 de Mayo", "12 de Octubre"],
+      "correctOptionIndex": 2,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿Cuál es el río más ancho del mundo, que baña la costa de la Ciudad de Buenos Aires?",
+      "options": ["Río de la Plata", "Río Paraná", "Río Uruguay", "Río Colorado"],
+      "correctOptionIndex": 0,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿Qué futbolista argentino es el máximo goleador histórico de la Selección Argentina?",
+      "options": ["Gabriel Batistuta", "Diego Maradona", "Sergio Agüero", "Lionel Messi"],
+      "correctOptionIndex": 3,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿Qué ave nacional argentina es conocida por construir nidos de barro con forma de horno?",
+      "options": ["Cóndor andino", "Hornero", "Benteveo", "Chingolo"],
+      "correctOptionIndex": 1,
+      "difficulty": 5
+    },
+    {
+      "statement": "¿Cuál es la provincia ubicada más al sur de la República Argentina?",
+      "options": ["Santa Cruz", "Chubut", "Tierra del Fuego, Antártida e Islas del Atlántico Sur", "Neuquén"],
       "correctOptionIndex": 2,
       "difficulty": 5
     },
@@ -37,6 +133,54 @@
       "difficulty": 10
     },
     {
+      "statement": "¿Cómo se llama la sede del Poder Ejecutivo Nacional ubicada frente a la Plaza de Mayo?",
+      "options": ["Casa Rosada", "Palacio Barolo", "Palacio San Martín", "Casa de Tucumán"],
+      "correctOptionIndex": 0,
+      "difficulty": 10
+    },
+    {
+      "statement": "¿Qué famoso teatro lírico de Buenos Aires es reconocido mundialmente por su acústica?",
+      "options": ["Teatro San Martín", "Teatro Cervantes", "Teatro Gran Rex", "Teatro Colón"],
+      "correctOptionIndex": 3,
+      "difficulty": 10
+    },
+    {
+      "statement": "¿Cuál es el nombre de la extensa región geográfica del sur argentino?",
+      "options": ["Cuyo", "Patagonia", "Litoral", "Puna"],
+      "correctOptionIndex": 1,
+      "difficulty": 10
+    },
+    {
+      "statement": "¿Qué futbolista argentino anotó los dos célebres goles contra Inglaterra en el Mundial de 1986?",
+      "options": ["Mario Kempes", "Daniel Passarella", "Diego Maradona", "Jorge Valdano"],
+      "correctOptionIndex": 2,
+      "difficulty": 10
+    },
+    {
+      "statement": "¿En qué provincia argentina se celebra tradicionalmente la Fiesta Nacional de la Vendimia?",
+      "options": ["Mendoza", "San Luis", "La Pampa", "Chaco"],
+      "correctOptionIndex": 0,
+      "difficulty": 10
+    },
+    {
+      "statement": "¿Quién fue el creador de la historieta argentina 'Mafalda'?",
+      "options": ["Fontanarrosa", "Caloi", "Maitena", "Quino"],
+      "correctOptionIndex": 3,
+      "difficulty": 10
+    },
+    {
+      "statement": "¿Qué infusión fría a base de yerba mate es muy popular en el noreste argentino?",
+      "options": ["Submarino", "Tereré", "Chicha", "Mate cocido con miel"],
+      "correctOptionIndex": 1,
+      "difficulty": 10
+    },
+    {
+      "statement": "¿Qué océano baña las costas del este argentino?",
+      "options": ["Océano Pacífico", "Océano Índico", "Océano Atlántico", "Océano Ártico"],
+      "correctOptionIndex": 2,
+      "difficulty": 10
+    },
+    {
       "statement": "¿Quién compuso la música del Himno Nacional Argentino?",
       "options": ["Vicente López y Planes", "Blas Parera", "Esteban Echeverría", "Juan Bautista Alberdi"],
       "correctOptionIndex": 1,
@@ -45,6 +189,54 @@
     {
       "statement": "¿Cuál es el pico más alto de América, ubicado en la provincia de Mendoza?",
       "options": ["Cerro Tronador", "Cerro Fitz Roy", "Cerro Aconcagua", "Volcán Lanín"],
+      "correctOptionIndex": 2,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿Qué prócer argentino comandó el Cruce de los Andes?",
+      "options": ["José de San Martín", "Manuel Belgrano", "Cornelio Saavedra", "Bernardino Rivadavia"],
+      "correctOptionIndex": 0,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿En qué ciudad santafesina se encuentra el Monumento Histórico Nacional a la Bandera?",
+      "options": ["Santa Fe", "Rafaela", "Venado Tuerto", "Rosario"],
+      "correctOptionIndex": 3,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿Qué emblemática banda argentina de rock lideró Gustavo Cerati?",
+      "options": ["Sumo", "Soda Stereo", "Virus", "Los Abuelos de la Nada"],
+      "correctOptionIndex": 1,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿Cuál es la provincia argentina de menor superficie territorial?",
+      "options": ["Tierra del Fuego", "Jujuy", "Tucumán", "Misiones"],
+      "correctOptionIndex": 2,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿Qué club argentino es el máximo campeón histórico de la Copa Libertadores de América?",
+      "options": ["Independiente", "Boca Juniors", "River Plate", "Estudiantes de La Plata"],
+      "correctOptionIndex": 0,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿En qué provincia argentina se encuentra el Cerro de los Siete Colores, en Purmamarca?",
+      "options": ["Salta", "Catamarca", "Tucumán", "Jujuy"],
+      "correctOptionIndex": 3,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿Qué instrumento de fuelle es protagonista característico de las orquestas de tango?",
+      "options": ["Charango", "Bandoneón", "Quena", "Clavicordio"],
+      "correctOptionIndex": 1,
+      "difficulty": 15
+    },
+    {
+      "statement": "¿Quién escribió la novela argentina 'Rayuela'?",
+      "options": ["Jorge Luis Borges", "Ernesto Sabato", "Julio Cortázar", "Manuel Puig"],
       "correctOptionIndex": 2,
       "difficulty": 15
     },
@@ -61,6 +253,54 @@
       "difficulty": 20
     },
     {
+      "statement": "¿Qué escritor argentino es el autor del poema gauchesco 'Martín Fierro'?",
+      "options": ["José Hernández", "Leopoldo Lugones", "Estanislao del Campo", "Hilario Ascasubi"],
+      "correctOptionIndex": 0,
+      "difficulty": 20
+    },
+    {
+      "statement": "¿En qué año ganó la Selección Argentina su primera Copa Mundial de Fútbol?",
+      "options": ["1966", "1970", "1974", "1978"],
+      "correctOptionIndex": 3,
+      "difficulty": 20
+    },
+    {
+      "statement": "¿Cómo se conoce popularmente al Museo de Arte Latinoamericano de Buenos Aires?",
+      "options": ["MNBA", "MALBA", "MACBA", "MAMBA"],
+      "correctOptionIndex": 1,
+      "difficulty": 20
+    },
+    {
+      "statement": "¿En qué provincia argentina se encuentra el Parque Nacional Talampaya?",
+      "options": ["San Juan", "Catamarca", "La Rioja", "San Luis"],
+      "correctOptionIndex": 2,
+      "difficulty": 20
+    },
+    {
+      "statement": "¿Qué banda argentina interpretó temas icónicos como 'Ji Ji Ji' y 'La bestia pop'?",
+      "options": ["Divididos", "Patricio Rey y sus Redonditos de Ricota", "Los Piojos", "Las Pelotas"],
+      "correctOptionIndex": 1,
+      "difficulty": 20
+    },
+    {
+      "statement": "¿Cuál es la ciudad capital de la provincia de Tucumán?",
+      "options": ["Concepción", "Tafí Viejo", "Yerba Buena", "San Miguel de Tucumán"],
+      "correctOptionIndex": 3,
+      "difficulty": 20
+    },
+    {
+      "statement": "¿Qué figura política argentina inspiró el célebre musical 'Evita'?",
+      "options": ["Eva Perón", "Juana Azurduy", "Mariquita Sánchez de Thompson", "Alicia Moreau de Justo"],
+      "correctOptionIndex": 0,
+      "difficulty": 20
+    },
+    {
+      "statement": "¿Qué dos grandes ríos forman el Río de la Plata al confluir en su delta?",
+      "options": ["Bermejo y Pilcomayo", "Limay y Neuquén", "Paraná y Uruguay", "Salado y Dulce"],
+      "correctOptionIndex": 2,
+      "difficulty": 20
+    },
+    {
       "statement": "¿Qué glaciar famoso se encuentra en el Parque Nacional Los Glaciares, en Santa Cruz?",
       "options": ["Glaciar Perito Moreno", "Glaciar Martial", "Glaciar Vinciguerra", "Glaciar Huemul"],
       "correctOptionIndex": 0,
@@ -70,6 +310,54 @@
       "statement": "¿Qué prócer argentino creó la Bandera Nacional a orillas del río Paraná en 1812?",
       "options": ["José de San Martín", "Manuel Belgrano", "Mariano Moreno", "Martín Miguel de Güemes"],
       "correctOptionIndex": 1,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿Qué compositor argentino renovó el tango con obras como 'Adiós Nonino' y 'Libertango'?",
+      "options": ["Astor Piazzolla", "Osvaldo Pugliese", "Aníbal Troilo", "Mariano Mores"],
+      "correctOptionIndex": 0,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿En qué provincia argentina se ubica la Península Valdés, reserva de ballenas francas australes?",
+      "options": ["Río Negro", "Santa Cruz", "Neuquén", "Chubut"],
+      "correctOptionIndex": 3,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿Qué médico cardiocirujano argentino desarrolló la técnica del bypass coronario?",
+      "options": ["Bernardo Houssay", "René Favaloro", "Ramón Carrillo", "Arturo Oñativia"],
+      "correctOptionIndex": 1,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿Cuál es el nombre oficial del estadio de Boca Juniors conocido como 'La Bombonera'?",
+      "options": ["Estadio Antonio Vespucio Liberti", "Estadio José Amalfitani", "Estadio Alberto J. Armando", "Estadio Presidente Perón"],
+      "correctOptionIndex": 2,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿Qué presidente argentino fundó el Observatorio Nacional Argentino en Córdoba e impulsó las escuelas normales?",
+      "options": ["Domingo Faustino Sarmiento", "Bartolomé Mitre", "Nicolás Avellaneda", "Justo José de Urquiza"],
+      "correctOptionIndex": 0,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿Qué artista plástico argentino creó la serie de obras protagonizada por 'Juanito Laguna'?",
+      "options": ["Xul Solar", "Benito Quinquela Martín", "Emilio Pettoruti", "Antonio Berni"],
+      "correctOptionIndex": 3,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿En qué provincia argentina se encuentran las famosas Termas de Río Hondo?",
+      "options": ["Salta", "Santiago del Estero", "Corrientes", "Entre Ríos"],
+      "correctOptionIndex": 1,
+      "difficulty": 25
+    },
+    {
+      "statement": "¿Qué parque nacional de Chubut protege bosques milenarios de alerces?",
+      "options": ["Parque Nacional Nahuel Huapi", "Parque Nacional Lanín", "Parque Nacional Los Alerces", "Parque Nacional El Palmar"],
+      "correctOptionIndex": 2,
       "difficulty": 25
     },
     {
@@ -85,6 +373,54 @@
       "difficulty": 30
     },
     {
+      "statement": "¿En qué año se sancionó la Constitución Histórica de la Nación Argentina en Santa Fe?",
+      "options": ["1853", "1816", "1826", "1880"],
+      "correctOptionIndex": 0,
+      "difficulty": 30
+    },
+    {
+      "statement": "¿Qué poeta argentina escribió 'Voy a dormir' y 'Tú me quieres blanca'?",
+      "options": ["Alejandra Pizarnik", "Silvina Ocampo", "María Elena Walsh", "Alfonsina Storni"],
+      "correctOptionIndex": 3,
+      "difficulty": 30
+    },
+    {
+      "statement": "¿En qué provincia argentina se encuentra el Parque Provincial Ischigualasto, llamado Valle de la Luna?",
+      "options": ["La Rioja", "San Juan", "Mendoza", "Neuquén"],
+      "correctOptionIndex": 1,
+      "difficulty": 30
+    },
+    {
+      "statement": "¿Qué tenista argentino se consagró campeón del US Open masculino en 2009?",
+      "options": ["Guillermo Vilas", "David Nalbandian", "Juan Martín del Potro", "Gastón Gaudio"],
+      "correctOptionIndex": 2,
+      "difficulty": 30
+    },
+    {
+      "statement": "¿Qué arquitecto tucumano diseñó las Torres Petronas en Kuala Lumpur?",
+      "options": ["César Pelli", "Clorindo Testa", "Amancio Williams", "Alejandro Bustillo"],
+      "correctOptionIndex": 0,
+      "difficulty": 30
+    },
+    {
+      "statement": "¿Cuál es la ciudad capital de la provincia de Entre Ríos?",
+      "options": ["Concordia", "Gualeguaychú", "Concepción del Uruguay", "Paraná"],
+      "correctOptionIndex": 3,
+      "difficulty": 30
+    },
+    {
+      "statement": "¿Qué director argentino ganó el Premio Óscar a la mejor película internacional por 'El secreto de sus ojos'?",
+      "options": ["Damián Szifron", "Juan José Campanella", "Pablo Trapero", "Lucrecia Martel"],
+      "correctOptionIndex": 1,
+      "difficulty": 30
+    },
+    {
+      "statement": "¿Qué científico nacido en Bahía Blanca ganó el Premio Nobel de Medicina en 1984 por los anticuerpos monoclonales?",
+      "options": ["Bernardo Houssay", "Luis Federico Leloir", "César Milstein", "Alberto Houssay"],
+      "correctOptionIndex": 2,
+      "difficulty": 30
+    },
+    {
       "statement": "¿Cuál es la ciudad más austral del mundo ubicada en Tierra del Fuego, Argentina?",
       "options": ["Río Grande", "Tolhuin", "Ushuaia", "El Calafate"],
       "correctOptionIndex": 2,
@@ -97,8 +433,110 @@
       "difficulty": 35
     },
     {
+      "statement": "¿Qué película argentina dirigida por Luis Puenzo ganó el Óscar a mejor película extranjera en 1986?",
+      "options": ["La historia oficial", "Camila", "Esperando la carroza", "Nueve reinas"],
+      "correctOptionIndex": 0,
+      "difficulty": 35
+    },
+    {
+      "statement": "¿Qué localidad de Santa Cruz es conocida como la 'Capital Nacional del Trekking'?",
+      "options": ["El Calafate", "Puerto Deseado", "Río Turbio", "El Chaltén"],
+      "correctOptionIndex": 3,
+      "difficulty": 35
+    },
+    {
+      "statement": "¿Qué escritor argentino es el autor de la novela 'Sobre héroes y tumbas'?",
+      "options": ["Julio Cortázar", "Ernesto Sabato", "Osvaldo Soriano", "Ricardo Piglia"],
+      "correctOptionIndex": 1,
+      "difficulty": 35
+    },
+    {
+      "statement": "¿En qué provincia argentina se encuentra la Cueva de las Manos, sitio arqueológico Patrimonio de la Humanidad?",
+      "options": ["Río Negro", "Chubut", "Santa Cruz", "Neuquén"],
+      "correctOptionIndex": 2,
+      "difficulty": 35
+    },
+    {
+      "statement": "¿En qué Juegos Olímpicos la selección argentina de básquetbol obtuvo la medalla de oro?",
+      "options": ["Atenas 2004", "Sídney 2000", "Beijing 2008", "Londres 2012"],
+      "correctOptionIndex": 0,
+      "difficulty": 35
+    },
+    {
+      "statement": "¿Qué cantante tucumana de folklore es reconocida internacionalmente como 'La Negra'?",
+      "options": ["Soledad Pastorutti", "Teresa Parodi", "Suma Paz", "Mercedes Sosa"],
+      "correctOptionIndex": 3,
+      "difficulty": 35
+    },
+    {
+      "statement": "¿Cómo se llamó el tratado firmado en 1984 que resolvió el diferendo del Canal Beagle entre Argentina y Chile?",
+      "options": ["Pacto de Olivos", "Tratado de Paz y Amistad", "Acuerdo de San Nicolás", "Pacto ABC"],
+      "correctOptionIndex": 1,
+      "difficulty": 35
+    },
+    {
+      "statement": "¿Cuál es la ciudad capital de la provincia de Misiones?",
+      "options": ["Oberá", "Eldorado", "Posadas", "Puerto Iguazú"],
+      "correctOptionIndex": 2,
+      "difficulty": 35
+    },
+    {
       "statement": "¿Qué científico argentino recibió el Premio Nobel de Química en 1970 por sus estudios sobre nucleótidos azúcar?",
       "options": ["Luis Federico Leloir", "Bernardo Houssay", "César Milstein", "Salvador Mazza"],
+      "correctOptionIndex": 0,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿En qué año se promulgó la Ley Sáenz Peña que estableció el voto secreto y obligatorio en Argentina?",
+      "options": ["1912", "1890", "1930", "1947"],
+      "correctOptionIndex": 0,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿Qué escritor argentino es el autor de la novela 'El juguete rabioso'?",
+      "options": ["Macedonio Fernández", "Leopoldo Marechal", "Horacio Quiroga", "Roberto Arlt"],
+      "correctOptionIndex": 3,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿De qué provincia argentina es capital la ciudad de Rawson?",
+      "options": ["Santa Cruz", "Chubut", "La Pampa", "Río Negro"],
+      "correctOptionIndex": 1,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿En qué año declaró la Independencia el Congreso reunido en San Miguel de Tucumán?",
+      "options": ["1810", "1813", "1816", "1820"],
+      "correctOptionIndex": 2,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿Qué piloto argentino obtuvo cinco campeonatos mundiales de Fórmula 1?",
+      "options": ["Juan Manuel Fangio", "Carlos Reutemann", "José Froilán González", "Oscar Alfredo Gálvez"],
+      "correctOptionIndex": 0,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿Qué extenso salar argentino se reparte entre las provincias de Córdoba, Catamarca, La Rioja y Santiago del Estero?",
+      "options": ["Salar del Hombre Muerto", "Salar de Arizaro", "Salina del Bebedero", "Salinas Grandes"],
+      "correctOptionIndex": 3,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿Qué cantautor y guitarrista argentino compuso 'Luna tucumana' y 'El arriero'?",
+      "options": ["Horacio Guarany", "Atahualpa Yupanqui", "Jorge Cafrune", "Eduardo Falú"],
+      "correctOptionIndex": 1,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿Qué isla ubicada en el Río de la Plata alberga una reserva natural y un histórico presidio argentino?",
+      "options": ["Isla Victoria", "Isla de los Estados", "Isla Martín García", "Isla Cerrito"],
+      "correctOptionIndex": 2,
+      "difficulty": 40
+    },
+    {
+      "statement": "¿Qué jurista argentino formuló en 1902 la doctrina contra el cobro militar compulsivo de deudas públicas?",
+      "options": ["Luis María Drago", "Carlos Calvo", "Dalmacio Vélez Sarsfield", "Carlos Saavedra Lamas"],
       "correctOptionIndex": 0,
       "difficulty": 40
     },
@@ -106,6 +544,60 @@
       "statement": "¿Cuál fue la primera provincia argentina en sancionarse una constitución provincial en 1819?",
       "options": ["Buenos Aires", "Santa Fe", "Córdoba", "Tucumán"],
       "correctOptionIndex": 1,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿Qué escritor argentino publicó en 1940 la novela 'La invención de Morel'?",
+      "options": ["Adolfo Bioy Casares", "Silvina Ocampo", "Jorge Luis Borges", "Marco Denevi"],
+      "correctOptionIndex": 0,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿En qué ciudad argentina ocurrió en mayo de 1969 la protesta obrero-estudiantil conocida como el 'Cordobazo'?",
+      "options": ["Rosario", "Mendoza", "La Plata", "Córdoba"],
+      "correctOptionIndex": 3,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿Qué edificio porteño inaugurado en 1923 sobre la Avenida de Mayo fue diseñado inspirándose en 'La Divina Comedia'?",
+      "options": ["Edificio Kavanagh", "Palacio Barolo", "Palacio Paz", "Galerías Pacífico"],
+      "correctOptionIndex": 1,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿Qué médico argentino fundó la MEPRA en Jujuy y dedicó su carrera al estudio de la enfermedad de Chagas?",
+      "options": ["Cecilia Grierson", "Ramón Carrillo", "Salvador Mazza", "Esteban Laureano Maradona"],
+      "correctOptionIndex": 2,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿En qué año fue creado el Virreinato del Río de la Plata con capital en Buenos Aires?",
+      "options": ["1776", "1750", "1789", "1806"],
+      "correctOptionIndex": 0,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿Qué escultora tucumana creó la Fuente Monumental Las Nereidas en Buenos Aires?",
+      "options": ["Raquel Forner", "Norah Borges", "Marta Minujín", "Lola Mora"],
+      "correctOptionIndex": 3,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿Qué provincia del norte argentino limita simultáneamente con Chile, Bolivia y Paraguay?",
+      "options": ["Jujuy", "Salta", "Formosa", "Catamarca"],
+      "correctOptionIndex": 1,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿En qué año se promulgó en Argentina la Ley 13.010 de sufragio femenino?",
+      "options": ["1912", "1936", "1947", "1955"],
+      "correctOptionIndex": 2,
+      "difficulty": 45
+    },
+    {
+      "statement": "¿Qué periodista y escritor argentino publicó el libro de no ficción 'Operación Masacre' en 1957?",
+      "options": ["Rodolfo Walsh", "Tomás Eloy Martínez", "Osvaldo Bayer", "Félix Luna"],
+      "correctOptionIndex": 0,
       "difficulty": 45
     },
     {
@@ -117,6 +609,54 @@
     {
       "statement": "¿Cuál es el nombre del estrecho marítimo que separa la Isla Grande de Tierra del Fuego del continente sudamericano?",
       "options": ["Canal Beagle", "Pasaje de Drake", "Estrecho de Magallanes", "Estrecho de Le Maire"],
+      "correctOptionIndex": 2,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿Qué compositor argentino creó la ópera 'Bomarzo', estrenada en 1967?",
+      "options": ["Alberto Ginastera", "Juan José Castro", "Carlos Guastavino", "Ariel Ramírez"],
+      "correctOptionIndex": 0,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿En qué año se inauguró en Buenos Aires el primer tramo de subterráneo de América Latina (actual Línea A)?",
+      "options": ["1904", "1909", "1911", "1913"],
+      "correctOptionIndex": 3,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿Qué naturalista y botánico francés radicado en Argentina exploró el litoral y falleció en Corrientes en 1858?",
+      "options": ["Alcide d'Orbigny", "Aimé Bonpland", "Hermann Burmeister", "Florentino Ameghino"],
+      "correctOptionIndex": 1,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿Cuál es el periódico en circulación más antiguo de Argentina, fundado en Rosario en 1867?",
+      "options": ["La Nación", "La Prensa", "La Capital", "La Voz del Interior"],
+      "correctOptionIndex": 2,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿Qué volcán ubicado entre Catamarca y Chile es considerado el volcán activo más alto de la Tierra?",
+      "options": ["Nevado Ojos del Salado", "Monte Pissis", "Volcán Llullaillaco", "Volcán Tupungato"],
+      "correctOptionIndex": 0,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿En qué año tuvo lugar en Córdoba el movimiento estudiantil conocido como la Reforma Universitaria?",
+      "options": ["1912", "1916", "1917", "1918"],
+      "correctOptionIndex": 3,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿Quién escribió la letra y música del célebre tango 'Cambalache' en 1934?",
+      "options": ["Homero Manzi", "Enrique Santos Discépolo", "Cátulo Castillo", "Pascual Contursi"],
+      "correctOptionIndex": 1,
+      "difficulty": 50
+    },
+    {
+      "statement": "¿Qué activista argentino por los derechos humanos recibió el Premio Nobel de la Paz en 1980?",
+      "options": ["Carlos Saavedra Lamas", "Emilio Mignone", "Adolfo Pérez Esquivel", "Raúl Alfonsín"],
       "correctOptionIndex": 2,
       "difficulty": 50
     }

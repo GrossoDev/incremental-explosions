@@ -8,6 +8,7 @@ namespace Trivia.Model
 {
     public class LocalTriviaProvider : IQuestionProvider
     {
+        private static readonly HashSet<string> usedStatements = new HashSet<string>();
         private readonly string filePath;
         private readonly Dictionary<int, List<TriviaQuestion>> questionsByDifficulty;
 
@@ -28,9 +29,24 @@ namespace Trivia.Model
                 : questionsByDifficulty.Keys.OrderBy(d => Math.Abs(d - difficulty)).First();
 
             List<TriviaQuestion> candidates = questionsByDifficulty[targetDifficulty];
-            int randomIndex = UnityEngine.Random.Range(0, candidates.Count);
+            List<TriviaQuestion> available = candidates
+                .Where(q => !usedStatements.Contains(q.GetStatement()))
+                .ToList();
 
-            return Task.FromResult(candidates[randomIndex]);
+            if (available.Count == 0)
+            {
+                foreach (var candidate in candidates)
+                {
+                    usedStatements.Remove(candidate.GetStatement());
+                }
+                available = candidates;
+            }
+
+            int randomIndex = UnityEngine.Random.Range(0, available.Count);
+            TriviaQuestion selected = available[randomIndex];
+            usedStatements.Add(selected.GetStatement());
+
+            return Task.FromResult(selected);
         }
 
         private void LoadQuestionsFromJson()
