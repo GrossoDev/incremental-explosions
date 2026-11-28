@@ -37,6 +37,13 @@ namespace Battle.View
 
         private void Update()
         {
+            if (baseIntensity <= 0f)
+            {
+                torchLight.intensity = 0f;
+                torchLight.range = baseRange;
+                return;
+            }
+
             float time = Time.time * flickerSpeed;
             float primary = Mathf.PerlinNoise(noiseOffset, time);
             float secondary = Mathf.PerlinNoise(noiseOffset + 37.3f, time * 2.35f);

@@ -7,14 +7,51 @@ namespace Battle.Model
 {
     public abstract class Enemy : Entity
     {
+        private const int ProximityCheckIntervalTicks = 5;
+
         protected int maxHealth;
         protected int remainingHealth;
         protected int valueOnDeath = 20;
+        protected int attackRange = 1;
+        protected int attackCooldownInTicks = 100;
+        private long nextAttackTick;
 
         protected Enemy(Cell cell, GridDirection direction, CollisionHandlerBase collisionHandler) : base(cell, direction, collisionHandler)
         {
             this.maxHealth = 10;
             this.remainingHealth = maxHealth;
+
+            RegisterRecurringAction(ProximityCheckIntervalTicks, CheckPlayerInRange);
+        }
+
+        private void CheckPlayerInRange()
+        {
+            if (ticksElapsedSinceSpawn < nextAttackTick)
+                return;
+
+            Arena arena = GetArena();
+            if (!arena.AreThereAnyEntitiesOfType<Player>())
+                return;
+
+            Cell currentCell = GetCell();
+            Player player = arena.FindNearestEntity<Player>(currentCell);
+            GridPosition enemyPosition = currentCell.GetPosition();
+            GridPosition playerPosition = player.GetPosition();
+
+            int distance = Math.Max(
+                Math.Abs(playerPosition.X - enemyPosition.X),
+                Math.Abs(playerPosition.Y - enemyPosition.Y)
+            );
+
+            if (distance <= attackRange && OnPlayerInRange(player))
+            {
+                nextAttackTick = ticksElapsedSinceSpawn + attackCooldownInTicks;
+            }
+        }
+
+        protected virtual bool OnPlayerInRange(Player player)
+        {
+            return false;
         }
 
         public virtual void Hurt(int damage)
