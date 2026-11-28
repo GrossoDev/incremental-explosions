@@ -1,3 +1,4 @@
+using System;
 using Battle.Presentation;
 using UnityEngine;
 using UnityEngine.Events;
@@ -28,6 +29,10 @@ namespace Battle.View
         [SerializeField] private UnityEvent onBeforeMove;
         [SerializeField] private UnityEvent onAfterMove;
         [SerializeField] private UnityEvent<int> onDamaged;
+
+        public event Action BeforeMove;
+        public event Action AfterMove;
+        public event Action<int> Damaged;
 
         private bool isMoving;
 
@@ -78,6 +83,7 @@ namespace Battle.View
             SetAnimatorBool(isMovingBool, true);
             SetAnimatorTrigger(beforeMoveTrigger);
             PlayLegacyClip(beforeMoveClipName);
+            BeforeMove?.Invoke();
             onBeforeMove?.Invoke();
         }
 
@@ -86,6 +92,7 @@ namespace Battle.View
             SetAnimatorBool(isMovingBool, false);
             SetAnimatorTrigger(afterMoveTrigger);
             PlayLegacyClip(afterMoveClipName);
+            AfterMove?.Invoke();
             onAfterMove?.Invoke();
         }
 
@@ -93,6 +100,7 @@ namespace Battle.View
         {
             SetAnimatorTrigger(damageTrigger);
             PlayLegacyClip(damageClipName);
+            Damaged?.Invoke(damage);
             onDamaged?.Invoke(damage);
         }
 
