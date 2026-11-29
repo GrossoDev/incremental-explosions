@@ -221,6 +221,11 @@
             "value": "Torch",
             "context": "Label for the torch stat"
         },
+	{
+            "key": "Shop/Stats/Magnet",
+            "value": "Magnet",
+            "context": "Label for the magnet stat"
+        },
         {
             "key": "Shop/StatLevel",
             "value": "Level {0}",

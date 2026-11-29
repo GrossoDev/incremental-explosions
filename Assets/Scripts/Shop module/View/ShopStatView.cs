@@ -36,10 +36,11 @@ namespace Shop.View
 
         private void UpdateTexts()
         {
-            int price = GetPresenter().GetPrice();
-            int level = GetPresenter().GetLevel();
+            var presenter = GetPresenter();
+            int price = presenter.GetPrice();
+            int level = presenter.GetLevel();
             
-            priceTextComponent.text = $"$ {price}";
+            priceTextComponent.text = presenter.IsMaxLevel() ? "MAX" : $"$ {price}";
             levelTextComponent.text = levelText.GetFormatted(level);
         }
 

@@ -16,10 +16,18 @@ namespace Shop.Presentation
         
         public bool CanPurchase()
         {
+            if (stat.IsMaxLevel())
+                return false;
+
             int coins = Game.Instance.GetTotalCoins();
             int cost = stat.GetUpgradeCost();
 
             return coins >= cost;
+        }
+
+        public bool IsMaxLevel()
+        {
+            return stat.IsMaxLevel();
         }
 
         public int GetPrice()
@@ -90,6 +98,14 @@ namespace Shop.Presentation
         public override void Initialize()
         {
             stat = Game.Instance.GetStat<TorchStat>();
+        }
+    }
+
+    public class MagnetShopStatPresenter : ShopStatPresenter
+    {
+        public override void Initialize()
+        {
+            stat = Game.Instance.GetStat<MagnetStat>();
         }
     }
 }

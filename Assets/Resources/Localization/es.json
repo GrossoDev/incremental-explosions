@@ -45,6 +45,7 @@
     { "key": "Shop/Stats/RoundTime", "value": "Duración de la ronda" },
     { "key": "Shop/Stats/Luck", "value": "Suerte" },
     { "key": "Shop/Stats/Torch", "value": "Antorcha" },
+    { "key": "Shop/Stats/Magnet", "value": "Magnet", "context": "Label for the magnet stat"},
     { "key": "Shop/StatLevel", "value": "Nivel {0}" },
     { "key": "Shop/SaveProgress", "value": "Guardar progreso" },
     { "key": "Shop/Continue", "value": "Siguiente nivel" },

@@ -33,6 +33,8 @@ namespace Shared.Model
 
         public abstract int GetUpgradeCost();
 
+        public virtual bool IsMaxLevel() => false;
+
         protected int CalculateExponentialCost(int baseCost, double growthRate)
         {
             double rawCost = baseCost * Math.Pow(growthRate, Math.Max(0, level - 1));

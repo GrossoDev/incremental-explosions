@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Shared.Model;
 using Battle.Presentation;
 
@@ -15,6 +16,7 @@ namespace Battle.Model
         private RadiusStat radiusStat;
         private TorchStat torchStat;
         private LuckStat luckStat;
+        private MagnetStat magnetStat;
         private Game game;
         private long slowUntilTick;
         private long nextAllowedMoveTick;
@@ -29,6 +31,7 @@ namespace Battle.Model
             this.radiusStat = game.GetStat<RadiusStat>();
             this.torchStat  = game.GetStat<TorchStat>();
             this.luckStat   = game.GetStat<LuckStat>();
+            this.magnetStat = game.GetStat<MagnetStat>();
         }
 
         public float GetTorchRange()
@@ -107,7 +110,44 @@ namespace Battle.Model
         public override void Tick()
         {
             base.Tick();
+            CollectCoinsInMagnetRadius();
             AttackTick();
+        }
+
+        public override void MoveToCell(Cell targetCell)
+        {
+            base.MoveToCell(targetCell);
+            CollectCoinsInMagnetRadius();
+        }
+
+        private void CollectCoinsInMagnetRadius()
+        {
+            if (magnetStat == null)
+                return;
+
+            int radius = magnetStat.GetCollectionRadius();
+            if (radius <= 0)
+                return;
+
+            Arena arena = GetArena();
+            GridPosition currentPos = GetPosition();
+
+            for (int dx = -radius; dx <= radius; dx++)
+            {
+                for (int dy = -radius; dy <= radius; dy++)
+                {
+                    if (dx == 0 && dy == 0)
+                        continue;
+
+                    GridPosition neighborPos = currentPos.Add(dx, dy);
+                    if (!arena.IsInsideArena(neighborPos))
+                        continue;
+
+                    Cell neighborCell = arena.GetCellAt(neighborPos);
+                    var entities = neighborCell.GetAllEntities().ToArray();
+                    collisionHandler.DoCollisionsBetween(this, entities);
+                }
+            }
         }
 
         public void CollectedCoin(int value)

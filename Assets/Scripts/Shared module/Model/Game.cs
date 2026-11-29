@@ -83,6 +83,7 @@ namespace Shared.Model
                 new LuckStat(),
                 new DamageStat(),
                 new TorchStat(),
+                new MagnetStat(),
             };
         }
 
@@ -98,7 +99,8 @@ namespace Shared.Model
             sb.AppendLine($"  \"damageStatLevel\": {GetStatLevel<DamageStat>()},");
             sb.AppendLine($"  \"luckStatLevel\": {GetStatLevel<LuckStat>()},");
             sb.AppendLine($"  \"timeStatLevel\": {GetStatLevel<TimeStat>()},");
-            sb.AppendLine($"  \"torchStatLevel\": {GetStatLevel<TorchStat>()}");
+            sb.AppendLine($"  \"torchStatLevel\": {GetStatLevel<TorchStat>()},");
+            sb.AppendLine($"  \"magnetStatLevel\": {GetStatLevel<MagnetStat>()}");
             sb.Append("}");
 
             return sb.ToString();
@@ -126,6 +128,7 @@ namespace Shared.Model
             int luckStatLevel = Math.Max(1, ReadRequiredInt(fields, "luckStatLevel"));
             int timeStatLevel = Math.Max(1, ReadRequiredInt(fields, "timeStatLevel"));
             int torchStatLevel = Math.Max(1, ReadOptionalInt(fields, "torchStatLevel", 1));
+            int magnetStatLevel = Math.Max(0, ReadOptionalInt(fields, "magnetStatLevel", 0));
 
             stats = new List<Stat>()
             {
@@ -135,6 +138,7 @@ namespace Shared.Model
                 new LuckStat(luckStatLevel),
                 new TimeStat(timeStatLevel),
                 new TorchStat(torchStatLevel),
+                new MagnetStat(magnetStatLevel),
             };
         }
 
