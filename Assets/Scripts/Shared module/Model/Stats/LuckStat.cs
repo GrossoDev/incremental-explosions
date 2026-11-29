@@ -8,24 +8,41 @@ namespace Shared.Model
 
         public LuckStat(int level = 1) : base(level) { }
 
-        public bool RollCrit()
+        public float RollCrit()
         {
             double randomNumber = random.NextDouble();
-            double critThreshold = GetCritChance();
+            double threshold = GetCritChance();
 
-            return randomNumber <= critThreshold;
+            if (randomNumber <= threshold)
+                return 2f;
+            else
+                return 1f;
+        }
+
+        public float RollCoinMultiply()
+        {
+            double randomNumber = random.NextDouble();
+            double threshold = GetCoinMultiplyChance();
+
+            if (randomNumber <= threshold)
+                return GetCoinDropMultiplier();
+            else
+                return 1f;
         }
 
         public float GetCritChance()
         {
-            int effectiveLevel = Math.Max(1, level);
-            return Math.Min(0.50f, 0.05f + 0.45f * (1f - (float)Math.Exp(-0.08 * (effectiveLevel - 1))));
+            return Math.Min(0.50f, 0.05f + 0.45f * (1f - (float)Math.Exp(-0.08 * (level - 1))));
+        }
+
+        public float GetCoinMultiplyChance()
+        {
+            return Math.Min(0.50f, 0.05f + 0.45f * (1f - (float)Math.Exp(-0.08 * (level - 1))));
         }
 
         public float GetCoinDropMultiplier()
         {
-            int effectiveLevel = Math.Max(1, level);
-            return Math.Min(3.50f, 1.0f + (effectiveLevel - 1) * 0.15f);
+            return Math.Min(3.50f, 1.0f + (level - 1) * 0.15f);
         }
 
         public override int GetUpgradeCost()

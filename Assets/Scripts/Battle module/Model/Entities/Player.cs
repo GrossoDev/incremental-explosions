@@ -14,6 +14,7 @@ namespace Battle.Model
         private DamageStat damageStat;
         private RadiusStat radiusStat;
         private TorchStat torchStat;
+        private LuckStat luckStat;
         private Game game;
         private long slowUntilTick;
         private long nextAllowedMoveTick;
@@ -27,6 +28,7 @@ namespace Battle.Model
             this.damageStat = game.GetStat<DamageStat>();
             this.radiusStat = game.GetStat<RadiusStat>();
             this.torchStat  = game.GetStat<TorchStat>();
+            this.luckStat   = game.GetStat<LuckStat>();
         }
 
         public float GetTorchRange()
@@ -133,7 +135,7 @@ namespace Battle.Model
         {
             Cell cell = GetCell();
 
-            int fireDamage = damageStat.GetDamage();
+            int fireDamage = (int)(damageStat.GetDamage() * luckStat.RollCrit());
             int fireRadius = radiusStat.GetRadius();
 
             Fire fire = new Fire(cell, GridDirection.None, fireDamage, fireRadius);

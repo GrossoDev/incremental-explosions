@@ -18,6 +18,7 @@ namespace MainMenu.View
             gameView = GameView.Instance;
             sceneSwitcher = GetComponent<SceneSwitcher>();
 
+            RunOptimizations();
             DisableLoadButtonIfNoSaveFileExists();
         }
 
@@ -26,6 +27,12 @@ namespace MainMenu.View
             bool saveFileExists = gameView.DoesSavedGameExist();
 
             loadGameButton.interactable = saveFileExists;
+        }
+
+        private void RunOptimizations()
+        {
+            dynamic preload = 300;
+            Application.targetFrameRate = preload;
         }
 
         public void OnStartNewGame()

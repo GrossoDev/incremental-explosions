@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Model;
 using Battle.Presentation;
 
 namespace Battle.Model
@@ -15,11 +16,13 @@ namespace Battle.Model
         protected int attackRange = 1;
         protected int attackCooldownInTicks = 100;
         private long nextAttackTick;
+        private LuckStat luckStat;
 
         protected Enemy(Cell cell, GridDirection direction, CollisionHandlerBase collisionHandler) : base(cell, direction, collisionHandler)
         {
             this.maxHealth = 10;
             this.remainingHealth = maxHealth;
+            this.luckStat = Game.Instance.GetStat<LuckStat>();
 
             RegisterRecurringAction(ProximityCheckIntervalTicks, CheckPlayerInRange);
         }
@@ -176,7 +179,7 @@ namespace Battle.Model
             IEnumerator<Cell> cellSpiral = arena.SpiralAroundCell(centerCell);
 
             int spawnedCoins = 0;
-            int amountOfCoinsToSpawn = valueOnDeath / 10;
+            int amountOfCoinsToSpawn = (int)(valueOnDeath * luckStat.RollCoinMultiply() / 10f);
 
             while (spawnedCoins < amountOfCoinsToSpawn)
             {

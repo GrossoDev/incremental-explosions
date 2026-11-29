@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tilePrefab: {fileID: 3363167373591482275, guid: 825ca2391bf341e4c88d1390b24d988a, type: 3}
   tilesParent: {fileID: 4420451823327922581}
-  cameraOffset: {x: -0.5, y: 60, z: -0.5}
+  cameraOffset: {x: -0.5, y: 10, z: -0.5}
 --- !u!1 &5719930633985950011
 GameObject:
   m_ObjectHideFlags: 0
