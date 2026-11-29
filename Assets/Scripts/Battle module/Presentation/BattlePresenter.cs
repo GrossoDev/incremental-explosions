@@ -25,8 +25,16 @@ namespace Battle.Presentation
 
             if (model.IsRoundOver())
             {
+                if (IsFinalLevel())
+                    Game.Instance.SetVictory(model.IsBossDefeated());
+
                 view.BattleEnded();
             }
+        }
+
+        public bool IsFinalLevel()
+        {
+            return GetCurrentLevel() >= 50;
         }
 
         public int GetCollectedCoins()

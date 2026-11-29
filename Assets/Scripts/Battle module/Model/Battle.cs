@@ -35,6 +35,9 @@ namespace Battle.Model
         {
             remainingTime = Math.Max(remainingTime - 1, 0);
 
+            if (IsFinalLevel() && IsBossDefeated())
+                return;
+
             bool allEnemiesKilled = !arena.AreThereAnyEntitiesOfType<Enemy>();
 
             if (allEnemiesKilled)
@@ -53,7 +56,20 @@ namespace Battle.Model
 
         public bool IsRoundOver()
         {
+            if (IsFinalLevel() && IsBossDefeated())
+                return true;
+
             return remainingTime <= 0;
+        }
+
+        public bool IsBossDefeated()
+        {
+            return !arena.AreThereAnyEntitiesOfType<Latina>();
+        }
+
+        private bool IsFinalLevel()
+        {
+            return Game.Instance.GetCurrentLevel() >= 50;
         }
 
         public int GetRoundTime()

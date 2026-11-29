@@ -24,6 +24,7 @@ namespace Battle.View
 
         [Header("Navigation")]
         [SerializeField] private SceneField mainMenuScene;
+        [SerializeField] private SceneField gameOverScene;
 
         private GameView gameView;
         private SceneSwitcher sceneSwitcher;
@@ -65,6 +66,12 @@ namespace Battle.View
         public void BattleEnded()
         {
             Time.timeScale = 1f;
+            if (battlePresenter.IsFinalLevel())
+            {
+                sceneSwitcher.SwitchTo(gameOverScene);
+                return;
+            }
+
             sceneSwitcher.SwitchToNext();
         }
 

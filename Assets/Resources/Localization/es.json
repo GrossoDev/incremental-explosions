@@ -49,7 +49,12 @@
     { "key": "Shop/StatLevel", "value": "Nivel {0}" },
     { "key": "Shop/SaveProgress", "value": "Guardar progreso" },
     { "key": "Shop/Continue", "value": "Siguiente nivel" },
-    { "key": "GameOver/Message", "value": "En Arstotzka no toleramos a quienes evaden impuestos." },
-    { "key": "GameOver/ContinueButton", "value": "Volver al menú principal" }
+    { "key": "GameOver/VictoryTitle", "value": "¡Victoria!", "context": "Title shown when the player beats level 50" },
+    { "key": "GameOver/VictoryMessage", "value": "Derrotaste a Latina y completaste el juego.", "context": "Message shown when the player wins the game" },
+    { "key": "GameOver/DefeatTitle", "value": "Game Over", "context": "Title shown when the player loses" },
+    { "key": "GameOver/DefeatMessage", "value": "No lograste superar el desafío.", "context": "Message shown when the player fails" },
+    { "key": "GameOver/Message", "value": "En Arstotzka no toleramos a los evasores de impuestos.", "context": "Message shown when the game ends because the player couldn't pay taxes"},
+    { "key": "GameOver/ContinueButton", "value": "Volver al menú principal", "context": "Button to return to the main menu after game over" },
+    { "key": "GameOver/PlayAgainButton", "value": "Jugar de nuevo", "context": "Button to start a new game from game over"}
   ]
 }

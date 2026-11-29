@@ -242,6 +242,26 @@
             "context": "Button to proceed to the next level"
         },
         {
+            "key": "GameOver/VictoryTitle",
+            "value": "Victory!",
+            "context": "Title shown when the player beats level 50"
+        },
+        {
+            "key": "GameOver/VictoryMessage",
+            "value": "You defeated Latina and completed the game.",
+            "context": "Message shown when the player wins the game"
+        },
+        {
+            "key": "GameOver/DefeatTitle",
+            "value": "Game Over",
+            "context": "Title shown when the player loses"
+        },
+        {
+            "key": "GameOver/DefeatMessage",
+            "value": "You couldn't overcome the challenge.",
+            "context": "Message shown when the player fails"
+        },
+        {
             "key": "GameOver/Message",
             "value": "In Arstotzka, we don't tolerate tax evaders.",
             "context": "Message shown when the game ends because the player couldn't pay taxes"
@@ -250,6 +270,11 @@
             "key": "GameOver/ContinueButton",
             "value": "Back to main menu",
             "context": "Button to return to the main menu after game over"
+        },
+        {
+            "key": "GameOver/PlayAgainButton",
+            "value": "Play again",
+            "context": "Button to start a new game from game over"
         }
     ]
 }

@@ -17,6 +17,7 @@ namespace Shared.Model
         private int battleCoins;
         private int totalCoins;
         private int nextTax = DefaultInitialTax;
+        private bool isVictory;
         private List<Stat> stats = new List<Stat>();
         public static Game Instance { get; private set; } = new Game();
 
@@ -69,12 +70,23 @@ namespace Shared.Model
             nextTax = amount;
         }
 
+        public bool IsVictory()
+        {
+            return isVictory;
+        }
+
+        public void SetVictory(bool victory)
+        {
+            isVictory = victory;
+        }
+
         public void NewGame()
         {
             totalCoins = 0;
             battleCoins = 0;
             currentLevel = 1;
             nextTax = DefaultInitialTax;
+            isVictory = false;
             stats = new List<Stat>()
             {
                 new TimeStat(),

@@ -5048,6 +5048,9 @@ MonoBehaviour:
   mainMenuScene:
     m_SceneAsset: {fileID: 102900000, guid: 6c06dd88be6a42d4793fd61229838501, type: 3}
     m_SceneName: MainMenu
+  gameOverScene:
+    m_SceneAsset: {fileID: 102900000, guid: 6dcff206af5adb24aa827c0917448f5f, type: 3}
+    m_SceneName: GameOver
 --- !u!114 &1676717168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5279,7 +5282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 927d8b4bd3c832145ac2de3234d84add, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fakeLevel: 1
+  fakeLevel: 35
   fakeRoundCoins: 0
   fakeTotalCoins: 0
   language: es
