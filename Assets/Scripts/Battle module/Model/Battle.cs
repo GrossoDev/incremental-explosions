@@ -1,41 +1,50 @@
 using System;
-using Battle.Presentation;
 using Shared.Model;
 
 namespace Battle.Model
 {
     public class Battle
     {
+        private readonly Game game;
         private int width = 40;
         private int height = 40;
         private int roundTime = 15;
         private int remainingTime = 15;
         private Arena arena;
         private Player player;
-        private BattleConfig battleConfig;
+        private BattleSetup battleSetup;
+        private bool isBossBattle;
 
-        public void Initialize(BattleConfig battleConfig)
+        public event Action<Arena> ArenaCreated;
+
+        public Battle(Game game = null)
         {
-            Game.Instance.SetBattleCoins(0);
+            this.game = game ?? Game.Instance;
+        }
 
-            this.width = battleConfig.width;
-            this.height = battleConfig.height;
-            this.battleConfig = battleConfig;
-            
-            var timeStat = Game.Instance.GetStat<TimeStat>();
+        public void Initialize(BattleSetup battleSetup)
+        {
+            this.battleSetup = battleSetup ?? throw new ArgumentNullException(nameof(battleSetup));
+            game.SetBattleCoins(0);
+
+            this.width = battleSetup.Width;
+            this.height = battleSetup.Height;
+
+            var timeStat = game.GetStat<TimeStat>();
             roundTime = timeStat.GetRoundTime();
             remainingTime = roundTime;
-            
+
             CreateArena();
             CreatePlayer();
             SpawnEnemies();
+            isBossBattle = battleSetup.IsBossLevel || arena.HasBoss();
         }
-        
+
         public void SecondElapsed()
         {
             remainingTime = Math.Max(remainingTime - 1, 0);
 
-            if (IsFinalLevel() && IsBossDefeated())
+            if (isBossBattle && IsBossDefeated())
                 return;
 
             bool allEnemiesKilled = !arena.AreThereAnyEntitiesOfType<Enemy>();
@@ -54,9 +63,14 @@ namespace Battle.Model
             return player;
         }
 
+        public bool IsBossBattle()
+        {
+            return isBossBattle;
+        }
+
         public bool IsRoundOver()
         {
-            if (IsFinalLevel() && IsBossDefeated())
+            if (isBossBattle && IsBossDefeated())
                 return true;
 
             return remainingTime <= 0;
@@ -64,12 +78,7 @@ namespace Battle.Model
 
         public bool IsBossDefeated()
         {
-            return !arena.AreThereAnyEntitiesOfType<Latina>();
-        }
-
-        private bool IsFinalLevel()
-        {
-            return Game.Instance.GetCurrentLevel() >= 50;
+            return isBossBattle && !arena.HasBoss();
         }
 
         public int GetRoundTime()
@@ -85,23 +94,23 @@ namespace Battle.Model
         private void CreatePlayer()
         {
             Cell playerCell = arena.GetRandomFreeCell();
-            player = new Player(playerCell, GridDirection.Up);
+            player = new Player(playerCell, GridDirection.Up, game);
         }
 
         private void CreateArena()
         {
             arena = new Arena();
             arena.Initialize(width, height);
+            ArenaCreated?.Invoke(arena);
         }
 
         public void SpawnEnemies()
         {
-            foreach (var spawnConfig in battleConfig.enemiesToSpawn)
+            foreach (var spawnRule in battleSetup.EnemiesToSpawn)
             {
-                Type enemyType = spawnConfig.enemyType.GetSerializedType();
-                int amount = RandomUtils.GetRandomInt(spawnConfig.minimumAmount, spawnConfig.maximumAmount);
+                int amount = RandomUtils.GetRandomInt(spawnRule.MinimumAmount, spawnRule.MaximumAmount);
 
-                SpawnEntities(enemyType, amount);
+                SpawnEntities(spawnRule.EnemyType, amount);
             }
         }
 

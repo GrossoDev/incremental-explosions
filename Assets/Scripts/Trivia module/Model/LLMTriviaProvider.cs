@@ -24,10 +24,10 @@ namespace Trivia.Model
         }";
 
         private static readonly List<string> recentQuestions = new List<string>();
-        private readonly LLMProvider llmProvider;
+        private readonly ILLMProvider llmProvider;
         private readonly int? timeoutSeconds;
 
-        public LLMTriviaProvider(LLMProvider llmProvider, int? timeoutSeconds = null)
+        public LLMTriviaProvider(ILLMProvider llmProvider, int? timeoutSeconds = null)
         {
             this.llmProvider = llmProvider ?? throw new ArgumentNullException(nameof(llmProvider));
             this.timeoutSeconds = timeoutSeconds;

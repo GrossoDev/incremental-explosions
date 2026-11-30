@@ -5,10 +5,12 @@ namespace Shop.Presentation
 {
     public abstract class ShopStatPresenter
     {
+        protected readonly Game game;
         protected Stat stat;
 
-        protected ShopStatPresenter()
+        protected ShopStatPresenter(Game game = null)
         {
+            this.game = game ?? Game.Instance;
             Initialize();
         }
 
@@ -19,7 +21,7 @@ namespace Shop.Presentation
             if (stat.IsMaxLevel())
                 return false;
 
-            int coins = Game.Instance.GetTotalCoins();
+            int coins = game.GetTotalCoins();
             int cost = stat.GetUpgradeCost();
 
             return coins >= cost;
@@ -45,67 +47,81 @@ namespace Shop.Presentation
             if (!CanPurchase())
                 throw new Exception($"Tried to upgrade {stat.GetType().Name} but there's not enough coins.");
 
-            int coins = Game.Instance.GetTotalCoins();
+            int coins = game.GetTotalCoins();
             int cost = stat.GetUpgradeCost();
 
             stat.Upgrade();
-            Game.Instance.SetTotalCoins(coins - cost);
+            game.SetTotalCoins(coins - cost);
         }
     }
 
     public class DamageShopStatPresenter : ShopStatPresenter
     {
+        public DamageShopStatPresenter(Game game = null) : base(game) { }
+
         public override void Initialize()
         {
-            stat = Game.Instance.GetStat<DamageStat>();
+            stat = game.GetStat<DamageStat>();
         }
     }
 
     public class RadiusShopStatPresenter : ShopStatPresenter
     {
+        public RadiusShopStatPresenter(Game game = null) : base(game) { }
+
         public override void Initialize()
         {
-            stat = Game.Instance.GetStat<RadiusStat>();
+            stat = game.GetStat<RadiusStat>();
         }
     }
 
     public class LuckShopStatPresenter : ShopStatPresenter
     {
+        public LuckShopStatPresenter(Game game = null) : base(game) { }
+
         public override void Initialize()
         {
-            stat = Game.Instance.GetStat<LuckStat>();
+            stat = game.GetStat<LuckStat>();
         }
     }
 
     public class TimeShopStatPresenter : ShopStatPresenter
     {
+        public TimeShopStatPresenter(Game game = null) : base(game) { }
+
         public override void Initialize()
         {
-            stat = Game.Instance.GetStat<TimeStat>();
+            stat = game.GetStat<TimeStat>();
         }
     }
 
     public class SpeedShopStatPresenter : ShopStatPresenter
     {
+        public SpeedShopStatPresenter(Game game = null) : base(game) { }
+
         public override void Initialize()
         {
-            stat = Game.Instance.GetStat<SpeedStat>();
+            stat = game.GetStat<SpeedStat>();
         }
     }
 
     public class TorchShopStatPresenter : ShopStatPresenter
     {
+        public TorchShopStatPresenter(Game game = null) : base(game) { }
+
         public override void Initialize()
         {
-            stat = Game.Instance.GetStat<TorchStat>();
+            stat = game.GetStat<TorchStat>();
         }
     }
 
     public class MagnetShopStatPresenter : ShopStatPresenter
     {
+        public MagnetShopStatPresenter(Game game = null) : base(game) { }
+
         public override void Initialize()
         {
-            stat = Game.Instance.GetStat<MagnetStat>();
+            stat = game.GetStat<MagnetStat>();
         }
     }
 }

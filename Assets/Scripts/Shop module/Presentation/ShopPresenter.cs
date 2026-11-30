@@ -5,16 +5,23 @@ namespace Shop.Presentation
 {
     public class ShopPresenter
     {
+        private readonly Game game;
+
+        public ShopPresenter(Game game = null)
+        {
+            this.game = game ?? Game.Instance;
+        }
+
         public int GetCoins()
         {
-            return Game.Instance.GetTotalCoins();
+            return game.GetTotalCoins();
         }
 
         public void AdvanceLevel()
         {
-            int currentLevel = Game.Instance.GetCurrentLevel();
+            int currentLevel = game.GetCurrentLevel();
 
-            Game.Instance.SetCurrentLevel(currentLevel + 1);
+            game.SetCurrentLevel(currentLevel + 1);
         }
     }
 }

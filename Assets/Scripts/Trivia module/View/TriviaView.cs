@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
-using Shared.Model;
 using Shared.View;
 using TMPro;
-using Trivia.Model;
 using Trivia.Presentation;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,16 +42,7 @@ namespace Trivia.View
         private void Start()
         {
             sceneSwitcher = GetComponent<SceneSwitcher>();
-
-            LLMProvider llmProvider = string.IsNullOrWhiteSpace(geminiApiKey)
-                ? LLMProvider.Instance
-                : new LLMProvider(geminiApiKey.Trim(), requestTimeoutSeconds);
-
-            IQuestionProvider primaryProvider = new LLMTriviaProvider(llmProvider, requestTimeoutSeconds);
-            IQuestionProvider fallbackProvider = new LocalTriviaProvider(localQuestionsResourcePath);
-            TriviaSession session = new TriviaSession(primaryProvider, fallbackProvider);
-
-            presenter = new TriviaPresenter(this, session);
+            presenter = TriviaPresenter.Create(this, geminiApiKey, requestTimeoutSeconds, localQuestionsResourcePath);
             presenter.StartTrivia();
         }
 

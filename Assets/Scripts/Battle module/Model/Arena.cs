@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Battle.Presentation;
 
 namespace Battle.Model
 {
@@ -13,7 +12,8 @@ namespace Battle.Model
         private Dictionary<Type, List<Entity>> entitiesByType;
         private Random random;
         private Cell[,] grid;
-        private ArenaPresenter arenaPresenter;
+
+        public event Action<Entity> EntitySpawned;
 
         public void Initialize(int width, int height)
         {
@@ -22,10 +22,8 @@ namespace Battle.Model
             this.grid = new Cell[height, width];
             this.random = new Random();
             this.entitiesByType = new Dictionary<Type, List<Entity>>();
-            this.arenaPresenter = new ArenaPresenter(this);
 
             InitializeCellGrid();
-            arenaPresenter.Initialize();
         }
 
         public int GetWidth()
@@ -106,33 +104,40 @@ namespace Battle.Model
 
         public bool AreThereAnyEntitiesOfType<EntityType>() where EntityType : Entity
         {
-            var type = typeof(EntityType);
+            return GetEntitiesOfType<EntityType>().Any();
+        }
 
-            if (!entitiesByType.ContainsKey(type))
+        public IEnumerable<EntityType> GetEntitiesOfType<EntityType>() where EntityType : Entity
+        {
+            Type type = typeof(EntityType);
+
+            foreach (var pair in entitiesByType)
             {
-                bool anyInheritsFrom = entitiesByType.Any(pair => pair.Key.IsSubclassOf(type) && pair.Value.Count > 0);
-                return anyInheritsFrom;
+                if (pair.Key != type && !pair.Key.IsSubclassOf(type))
+                    continue;
+
+                foreach (var entity in pair.Value)
+                {
+                    yield return (EntityType)entity;
+                }
             }
+        }
 
-            var list = entitiesByType[type];
-
-            return list.Count > 0;
+        public bool HasBoss()
+        {
+            return GetEntitiesOfType<Enemy>().Any(enemy => enemy.IsBoss);
         }
 
         public EntityType FindNearestEntity<EntityType>(Cell center) where EntityType : Entity
         {
-            var type = typeof(EntityType);
-
             if (!AreThereAnyEntitiesOfType<EntityType>())
-                throw new Exception($"Tried to find a {type.Name} but none existed (first ask if any exist with {nameof(AreThereAnyEntitiesOfType)})");
+                throw new Exception($"Tried to find a {typeof(EntityType).Name} but none existed (first ask if any exist with {nameof(AreThereAnyEntitiesOfType)})");
 
             var position = center.GetPosition();
-            var matchingEntities = entitiesByType[type];
+            EntityType nearestEntity = default;
+            float nearestDistance = float.MaxValue;
 
-            Entity nearestEntity = default;
-            float nearestDistance = width * height;
-
-            foreach (var entity in matchingEntities)
+            foreach (var entity in GetEntitiesOfType<EntityType>())
             {
                 var entityPosition = entity.GetPosition();
                 var distance = position.DistanceTo(entityPosition);
@@ -144,7 +149,7 @@ namespace Battle.Model
                 }
             }
 
-            return (EntityType)nearestEntity;
+            return nearestEntity;
         }
         
         public bool IsInsideArena(GridPosition position)
@@ -221,6 +226,7 @@ namespace Battle.Model
             }
 
             entitiesByType[type].Add(entity);
+            EntitySpawned?.Invoke(entity);
         }
 
         public void EntityDestroyed(Entity entity)

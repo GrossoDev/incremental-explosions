@@ -4,6 +4,8 @@ namespace Shared.Model
 {
     public class RadiusStat : Stat
     {
+        public override string SaveKey => "radiusStatLevel";
+
         public RadiusStat(int level = 1) : base(level) { }
 
         public int GetRadius()

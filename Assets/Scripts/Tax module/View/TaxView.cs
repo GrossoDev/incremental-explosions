@@ -1,8 +1,5 @@
-using System;
-using Shared.View;
 using Tax.Presentation;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Tax.View
 {
@@ -32,12 +29,12 @@ namespace Tax.View
 
         public void ShowCanPay()
         {
-            cannotPayPanel.gameObject.SetActive(true);
+            canPayPanel.gameObject.SetActive(true);
         }
 
         public void ShowCannotPay()
         {
-            canPayPanel.gameObject.SetActive(true);
+            cannotPayPanel.gameObject.SetActive(true);
         }
 
         public void ShowWarning()

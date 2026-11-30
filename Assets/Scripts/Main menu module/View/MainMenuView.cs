@@ -1,4 +1,4 @@
-using System;
+using MainMenu.Presentation;
 using Shared.View;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,41 +10,36 @@ namespace MainMenu.View
     {
         [SerializeField] private Button loadGameButton;
 
-        private GameView gameView;
         private SceneSwitcher sceneSwitcher;
+        private MainMenuPresenter presenter;
 
         public void Start()
         {
-            gameView = GameView.Instance;
             sceneSwitcher = GetComponent<SceneSwitcher>();
+            Application.targetFrameRate = 300;
 
-            RunOptimizations();
-            DisableLoadButtonIfNoSaveFileExists();
+            presenter = new MainMenuPresenter(this, GameView.Instance.GetPresenter());
+            presenter.Initialize();
         }
 
-        private void DisableLoadButtonIfNoSaveFileExists()
+        public void SetLoadButtonInteractable(bool interactable)
         {
-            bool saveFileExists = gameView.DoesSavedGameExist();
-
-            loadGameButton.interactable = saveFileExists;
+            loadGameButton.interactable = interactable;
         }
 
-        private void RunOptimizations()
+        public void NavigateToNextScene()
         {
-            dynamic preload = 300;
-            Application.targetFrameRate = preload;
+            sceneSwitcher.SwitchToNext();
         }
 
         public void OnStartNewGame()
         {
-            gameView.StartNewGame();
-            sceneSwitcher.SwitchToNext();
+            presenter.OnStartNewGame();
         }
 
         public void OnLoadGame()
         {
-            gameView.LoadGame();
-            sceneSwitcher.SwitchToNext();
+            presenter.OnLoadGame();
         }
     }
 }

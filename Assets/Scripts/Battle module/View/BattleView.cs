@@ -26,13 +26,11 @@ namespace Battle.View
         [SerializeField] private SceneField mainMenuScene;
         [SerializeField] private SceneField gameOverScene;
 
-        private GameView gameView;
         private SceneSwitcher sceneSwitcher;
         private BattlePresenter battlePresenter;
 
         public void Start()
         {
-            gameView = GameView.Instance;
             sceneSwitcher = GetComponent<SceneSwitcher>();
             battlePresenter = new BattlePresenter(this);
             battlePresenter.SetBattleProgression(battleProgression.battleConfigurations);
@@ -63,15 +61,34 @@ namespace Battle.View
             return battlePresenter;
         }
 
+        public ArenaView CreateArenaView()
+        {
+            GameObject prefab = Resources.Load<GameObject>("Prefabs/Arena/Arena View");
+            GameObject viewObject = Instantiate(prefab);
+            return viewObject.GetComponent<ArenaView>();
+        }
+
+        public EntityView CreateEntityView(string entityTypeName)
+        {
+            GameObject prefab = Resources.Load<GameObject>($"Prefabs/Entities/{entityTypeName}");
+            GameObject viewObject = Instantiate(prefab);
+            return viewObject.GetComponent<EntityView>();
+        }
+
         public void BattleEnded()
         {
-            Time.timeScale = 1f;
-            if (battlePresenter.IsFinalLevel())
-            {
-                sceneSwitcher.SwitchTo(gameOverScene);
-                return;
-            }
+            battlePresenter.EndBattle();
+        }
 
+        public void NavigateToGameOver()
+        {
+            Time.timeScale = 1f;
+            sceneSwitcher.SwitchTo(gameOverScene);
+        }
+
+        public void NavigateToNextScene()
+        {
+            Time.timeScale = 1f;
             sceneSwitcher.SwitchToNext();
         }
 

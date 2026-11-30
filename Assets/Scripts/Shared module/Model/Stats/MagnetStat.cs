@@ -5,6 +5,11 @@ namespace Shared.Model
         private const int MaxLevel = 1;
         private const int UpgradeCost = 5000;
 
+        public override string SaveKey => "magnetStatLevel";
+        public override int MinLevel => 0;
+        public override int DefaultSavedLevel => 0;
+        public override bool IsRequiredInSave => false;
+
         public MagnetStat(int level = 0) : base(level) { }
 
         public int GetCollectionRadius()

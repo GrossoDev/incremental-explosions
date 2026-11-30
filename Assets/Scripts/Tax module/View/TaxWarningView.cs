@@ -35,10 +35,10 @@ namespace Tax.View
 
         private void UpdateTexts()
         {
-            TaxConfig nextTax = taxView.GetPresenter().GetNextTax();
+            TaxPresenter presenter = taxView.GetPresenter();
+            TaxConfig nextTax = presenter.GetNextTax();
 
-            int currentLevel = taxView.GetPresenter().GetCurrentLevel();
-            int levels = nextTax.level - currentLevel;
+            int levels = presenter.GetLevelsUntilNextTax();
             int amount = nextTax.tax;
 
             if (levels > 1)

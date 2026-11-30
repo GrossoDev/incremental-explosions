@@ -2,14 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Shared.Model;
-using Battle.Presentation;
 
 namespace Battle.Model
 {
     public class Player : Entity
     {
-        private const int SlowMoveCooldownTicks = 12;
-
         private int ticksSinceLastAttack = 1;
         private SpeedStat speedStat;
         private DamageStat damageStat;
@@ -18,25 +15,22 @@ namespace Battle.Model
         private LuckStat luckStat;
         private MagnetStat magnetStat;
         private Game game;
-        private long slowUntilTick;
-        private long nextAllowedMoveTick;
-        private long invertedControlsUntilTick;
-        private long torchExtinguishedUntilTick;
+        private readonly PlayerStatusEffects statusEffects = new PlayerStatusEffects();
 
-        public Player(Cell cell, GridDirection direction) : base(cell, direction, new PlayerCollisionHandler())
+        public Player(Cell cell, GridDirection direction, Game game = null) : base(cell, direction, new PlayerCollisionHandler())
         {
-            this.game = Game.Instance;
-            this.speedStat  = game.GetStat<SpeedStat>();
-            this.damageStat = game.GetStat<DamageStat>();
-            this.radiusStat = game.GetStat<RadiusStat>();
-            this.torchStat  = game.GetStat<TorchStat>();
-            this.luckStat   = game.GetStat<LuckStat>();
-            this.magnetStat = game.GetStat<MagnetStat>();
+            this.game = game ?? Game.Instance;
+            this.speedStat  = this.game.GetStat<SpeedStat>();
+            this.damageStat = this.game.GetStat<DamageStat>();
+            this.radiusStat = this.game.GetStat<RadiusStat>();
+            this.torchStat  = this.game.GetStat<TorchStat>();
+            this.luckStat   = this.game.GetStat<LuckStat>();
+            this.magnetStat = this.game.GetStat<MagnetStat>();
         }
 
         public float GetTorchRange()
         {
-            if (ticksElapsedSinceSpawn < torchExtinguishedUntilTick)
+            if (statusEffects.IsTorchExtinguished(ticksElapsedSinceSpawn))
                 return 0.1f;
 
             return torchStat.GetLightRange();
@@ -44,7 +38,7 @@ namespace Battle.Model
 
         public float GetTorchIntensity()
         {
-            if (ticksElapsedSinceSpawn < torchExtinguishedUntilTick)
+            if (statusEffects.IsTorchExtinguished(ticksElapsedSinceSpawn))
                 return 0f;
 
             return torchStat.GetLightIntensity();
@@ -52,17 +46,17 @@ namespace Battle.Model
 
         public void ApplySlow(int durationInTicks)
         {
-            slowUntilTick = Math.Max(slowUntilTick, ticksElapsedSinceSpawn + durationInTicks);
+            statusEffects.ApplySlow(ticksElapsedSinceSpawn, durationInTicks);
         }
 
         public void InvertControls(int durationInTicks)
         {
-            invertedControlsUntilTick = Math.Max(invertedControlsUntilTick, ticksElapsedSinceSpawn + durationInTicks);
+            statusEffects.InvertControls(ticksElapsedSinceSpawn, durationInTicks);
         }
 
         public void ExtinguishTorch(int durationInTicks)
         {
-            torchExtinguishedUntilTick = Math.Max(torchExtinguishedUntilTick, ticksElapsedSinceSpawn + durationInTicks);
+            statusEffects.ExtinguishTorch(ticksElapsedSinceSpawn, durationInTicks);
         }
 
         public void LoseCoins(int amount)
@@ -183,18 +177,10 @@ namespace Battle.Model
 
         public void MoveInDirection(GridDirection direction)
         {
-            if (ticksElapsedSinceSpawn < slowUntilTick)
-            {
-                if (ticksElapsedSinceSpawn < nextAllowedMoveTick)
-                    return;
+            if (!statusEffects.TryConsumeMoveAllowance(ticksElapsedSinceSpawn))
+                return;
 
-                nextAllowedMoveTick = ticksElapsedSinceSpawn + SlowMoveCooldownTicks;
-            }
-
-            if (ticksElapsedSinceSpawn < invertedControlsUntilTick)
-            {
-                direction = direction.Opposite();
-            }
+            direction = statusEffects.TransformMoveDirection(ticksElapsedSinceSpawn, direction);
 
             var arena = GetArena();
             var currentCell = GetCell();
@@ -207,13 +193,6 @@ namespace Battle.Model
 
                 MoveToCell(targetCell);
             }
-        }
-
-        protected override void CreatePresenter()
-        {
-            presenter = new PlayerPresenter(this);
-            presenter.UpdatePosition(occupiedCell.GetPosition());
-            presenter.UpdateDirection(direction);
         }
     }
 }

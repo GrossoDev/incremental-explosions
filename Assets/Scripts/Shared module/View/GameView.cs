@@ -5,7 +5,6 @@ namespace Shared.View
 {
     public class GameView : MonoBehaviour
     {
-        private const string PlayerPrefsSaveKey = "savefile";
         protected GamePresenter gamePresenter;
 
         public static GameView Instance;
@@ -19,7 +18,7 @@ namespace Shared.View
             }
 
             Instance = this;
-            gamePresenter = new GamePresenter();
+            gamePresenter = new GamePresenter(new PlayerPrefsSaveStorage());
             DontDestroyOnLoad(gameObject);
         }
 
@@ -36,26 +35,22 @@ namespace Shared.View
 
         public void LoadGame()
         {
-            string serializedGame = PlayerPrefs.GetString(PlayerPrefsSaveKey);
-            gamePresenter.Deserialize(serializedGame);
+            gamePresenter.LoadGame();
         }
 
         public void SaveGame()
         {
-            string serializedGame = gamePresenter.Serialize();
-            PlayerPrefs.SetString(PlayerPrefsSaveKey, serializedGame);
-            PlayerPrefs.Save();
+            gamePresenter.SaveGame();
         }
 
         public void DeleteSavedGame()
         {
-            PlayerPrefs.DeleteKey(PlayerPrefsSaveKey);
-            PlayerPrefs.Save();
+            gamePresenter.DeleteSavedGame();
         }
 
         public bool DoesSavedGameExist()
         {
-            return PlayerPrefs.HasKey(PlayerPrefsSaveKey);
+            return gamePresenter.DoesSavedGameExist();
         }
 
         public GamePresenter GetPresenter()

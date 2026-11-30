@@ -5,6 +5,8 @@ namespace Battle.Model
         private int ticksBetweenMoves = 30;
         private int invertControlsDurationInTicks = 250;
 
+        public override bool IsBoss => true;
+
         public Latina(Cell cell, GridDirection direction) : base(cell, direction, new EnemyCollisionHandler())
         {
             this.maxHealth = 300;

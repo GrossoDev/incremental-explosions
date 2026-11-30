@@ -4,6 +4,9 @@ namespace Shared.Model
 {
     public class TorchStat : Stat
     {
+        public override string SaveKey => "torchStatLevel";
+        public override bool IsRequiredInSave => false;
+
         public TorchStat(int level = 1) : base(level) { }
 
         public float GetLightRange()

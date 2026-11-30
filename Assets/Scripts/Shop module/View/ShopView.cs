@@ -22,7 +22,6 @@ namespace Shop.View
         {
             sceneSwitcher = GetComponent<SceneSwitcher>();
             presenter = new ShopPresenter();
-            sceneSwitcher = GetComponent<SceneSwitcher>();
 
             UpdateTexts();
             presenter.AdvanceLevel();

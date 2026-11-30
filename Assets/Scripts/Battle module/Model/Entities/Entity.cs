@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Battle.Presentation;
 
 namespace Battle.Model
 {
@@ -9,11 +8,14 @@ namespace Battle.Model
     {
         protected Cell occupiedCell;
         protected GridDirection direction;
-        protected EntityPresenter presenter;
         protected long ticksElapsedSinceSpawn;
         protected CollisionHandlerBase collisionHandler;
         private List<OneshotAction> oneshotActions = new List<OneshotAction>();
         private List<RecurringAction> recurringActions = new List<RecurringAction>();
+
+        public event Action<GridPosition> PositionChanged;
+        public event Action<GridDirection> DirectionChanged;
+        public event Action Destroyed;
 
         protected Entity(Cell cell, GridDirection direction, CollisionHandlerBase collisionHandler)
         {
@@ -24,8 +26,7 @@ namespace Battle.Model
 
             cell.AddEntity(this);
             GetArena().EntityCreated(this);
-            CreatePresenter();
-            
+
             CollideOtherEntitiesInSameCell();
         }
 
@@ -65,7 +66,7 @@ namespace Battle.Model
             currentCell.RemoveEntity(this);
             targetCell.AddEntity(this);
             occupiedCell = targetCell;
-            presenter.UpdatePosition(targetCell.GetPosition());
+            PositionChanged?.Invoke(targetCell.GetPosition());
 
             CollideOtherEntitiesInSameCell();
         }
@@ -106,7 +107,7 @@ namespace Battle.Model
         {
             occupiedCell.RemoveEntity(this);
             GetArena().EntityDestroyed(this);
-            presenter.EntityDestroyed();
+            Destroyed?.Invoke();
         }
         
         public Arena GetArena()
@@ -132,14 +133,7 @@ namespace Battle.Model
         public void SetDirection(GridDirection newDirection)
         {
             direction = newDirection;
-            presenter.UpdateDirection(direction);
-        }
-
-        protected virtual void CreatePresenter()
-        {
-            this.presenter = new EntityPresenter(this);
-            presenter.UpdatePosition(occupiedCell.GetPosition());
-            presenter.UpdateDirection(direction);
+            DirectionChanged?.Invoke(direction);
         }
 
         class RecurringAction

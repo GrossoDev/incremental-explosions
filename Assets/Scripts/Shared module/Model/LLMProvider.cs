@@ -18,10 +18,9 @@ namespace Shared.Model
         public int? TimeoutSeconds { get; set; }
     }
 
-    public class LLMProvider
+    public class LLMProvider : ILLMProvider
     {
         public const string DefaultModel = "gemini-3.5-flash-lite";
-        public string APIKEY;
 
         public static LLMProvider Instance { get; } = new LLMProvider();
 
@@ -56,7 +55,9 @@ namespace Shared.Model
             if (string.IsNullOrWhiteSpace(request.UserPrompt))
                 throw new ArgumentException("User prompt cannot be null or empty.", nameof(request));
 
-            string resolvedApiKey = APIKEY;
+            string resolvedApiKey = !string.IsNullOrWhiteSpace(apiKey)
+                ? apiKey.Trim()
+                : Environment.GetEnvironmentVariable("GEMINI_API_KEY")?.Trim();
             if (string.IsNullOrEmpty(resolvedApiKey))
                 throw new InvalidOperationException("Gemini API key is not configured.");
 
@@ -117,12 +118,12 @@ namespace Shared.Model
 
         public string GetAPIKey()
         {
-            return APIKEY;
+            return apiKey;
         }
 
         public void SetAPIKey(string apiKey)
         {
-            this.APIKEY = apiKey;
+            this.apiKey = apiKey;
         }
 
         private static string BuildRequestJson(LLMRequest request)

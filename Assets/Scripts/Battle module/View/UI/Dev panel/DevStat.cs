@@ -1,27 +1,38 @@
-using Shared.Model;
+using Battle.Presentation;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Battle.View
 {
-    public abstract class DevStat<EntityType> : MonoBehaviour where EntityType : Stat
+    public abstract class DevStat : MonoBehaviour
     {
         [SerializeField] private Text textElement;
 
+        private DevStatPresenter presenter;
+
+        protected abstract DevStatPresenter CreatePresenter();
+
+        private DevStatPresenter GetPresenter()
+        {
+            if (presenter == null)
+                presenter = CreatePresenter();
+
+            return presenter;
+        }
+
         private void Update()
         {
-            var text = Game.Instance.GetStat<EntityType>().ToString();
-            textElement.text = text;
+            textElement.text = GetPresenter().GetDisplayText();
         }
 
         public void Upgrade()
         {
-            Game.Instance.GetStat<EntityType>().Upgrade();
+            GetPresenter().Upgrade();
         }
 
         public void Downgrade()
         {
-            Game.Instance.GetStat<EntityType>().Downgrade();
+            GetPresenter().Downgrade();
         }
     }
 }

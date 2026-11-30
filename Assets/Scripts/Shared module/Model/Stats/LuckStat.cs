@@ -6,6 +6,8 @@ namespace Shared.Model
     {
         private Random random = new Random();
 
+        public override string SaveKey => "luckStatLevel";
+
         public LuckStat(int level = 1) : base(level) { }
 
         public float RollCrit()

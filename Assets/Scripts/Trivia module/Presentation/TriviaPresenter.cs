@@ -1,4 +1,5 @@
 ﻿using System;
+using Shared.Model;
 using Trivia.Model;
 using Trivia.View;
 
@@ -14,6 +15,23 @@ namespace Trivia.Presentation
         {
             this.view = view ?? throw new ArgumentNullException(nameof(view));
             this.triviaSession = triviaSession ?? throw new ArgumentNullException(nameof(triviaSession));
+        }
+
+        public static TriviaPresenter Create(
+            TriviaView view,
+            string geminiApiKey,
+            int requestTimeoutSeconds,
+            string localQuestionsResourcePath)
+        {
+            ILLMProvider llmProvider = string.IsNullOrWhiteSpace(geminiApiKey)
+                ? LLMProvider.Instance
+                : new LLMProvider(geminiApiKey.Trim(), requestTimeoutSeconds);
+
+            IQuestionProvider primaryProvider = new LLMTriviaProvider(llmProvider, requestTimeoutSeconds);
+            IQuestionProvider fallbackProvider = new LocalTriviaProvider(localQuestionsResourcePath);
+            TriviaSession session = new TriviaSession(primaryProvider, fallbackProvider);
+
+            return new TriviaPresenter(view, session);
         }
 
         public void StartTrivia()

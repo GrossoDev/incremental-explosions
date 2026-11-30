@@ -4,6 +4,8 @@ namespace Shared.Model
 {
     public class SpeedStat : Stat
     {
+        public override string SaveKey => "speedStatLevel";
+
         public SpeedStat(int level = 1) : base(level) { }
 
         public int GetTicksBetweenAttacks()

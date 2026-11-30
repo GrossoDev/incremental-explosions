@@ -1,7 +1,6 @@
 using System;
 using Battle.Model;
 using Battle.View;
-using UnityEngine;
 
 namespace Battle.Presentation
 {
@@ -10,10 +9,11 @@ namespace Battle.Presentation
         private Arena model;
         private ArenaView view;
 
-        public ArenaPresenter(Arena arena)
+        public ArenaPresenter(Arena arena, ArenaView view)
         {
-            this.model = arena;
-            LoadView();
+            this.model = arena ?? throw new ArgumentNullException(nameof(arena));
+            this.view = view ?? throw new ArgumentNullException(nameof(view));
+            this.view.SetPresenter(this);
         }
 
         public void Initialize()
@@ -29,17 +29,6 @@ namespace Battle.Presentation
         public int GetHeight()
         {
             return model.GetHeight();
-        }
-
-        private void LoadView()
-        {
-            string prefabName = "Arena View";
-            string prefabPath = $"Prefabs/Arena/{prefabName}";
-
-            GameObject prefab = Resources.Load<GameObject>(prefabPath);
-            GameObject viewObject = GameObject.Instantiate(prefab);
-            view = viewObject.GetComponent<ArenaView>();
-            view.SetPresenter(this);
         }
     }
 }

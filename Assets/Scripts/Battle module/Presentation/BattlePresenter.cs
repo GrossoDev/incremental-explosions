@@ -9,14 +9,20 @@ namespace Battle.Presentation
 {
     public class BattlePresenter
     {
-        private Model.Battle model;
-        private BattleView view;
+        private readonly Game game;
+        private readonly Model.Battle model;
+        private readonly BattleView view;
+        private readonly EntityPresenterFactory entityPresenterFactory;
+        private ArenaPresenter arenaPresenter;
         private List<BattleConfig> battleProgression;
 
-        public BattlePresenter(BattleView battleView)
+        public BattlePresenter(BattleView battleView, Game game = null)
         {
-            view = battleView;
-            model = new Model.Battle();
+            this.view = battleView ?? throw new ArgumentNullException(nameof(battleView));
+            this.game = game ?? Game.Instance;
+            this.model = new Model.Battle(this.game);
+            this.entityPresenterFactory = new EntityPresenterFactory();
+            this.model.ArenaCreated += OnArenaCreated;
         }
 
         public void SecondElapsed()
@@ -25,21 +31,35 @@ namespace Battle.Presentation
 
             if (model.IsRoundOver())
             {
-                if (IsFinalLevel())
-                    Game.Instance.SetVictory(model.IsBossDefeated());
-
-                view.BattleEnded();
+                EndBattle();
             }
+        }
+
+        public void EndBattle()
+        {
+            if (model.IsBossBattle())
+            {
+                game.SetVictory(model.IsBossDefeated());
+                view.NavigateToGameOver();
+                return;
+            }
+
+            view.NavigateToNextScene();
+        }
+
+        public bool IsBossBattle()
+        {
+            return model.IsBossBattle();
         }
 
         public bool IsFinalLevel()
         {
-            return GetCurrentLevel() >= 50;
+            return model.IsBossBattle();
         }
 
         public int GetCollectedCoins()
         {
-            return Game.Instance.GetBattleCoins();
+            return game.GetBattleCoins();
         }
 
         public int GetRoundTime()
@@ -77,15 +97,52 @@ namespace Battle.Presentation
 
         public int GetCurrentLevel()
         {
-            return Game.Instance.GetCurrentLevel();
+            return game.GetCurrentLevel();
         }
 
         public void CreateBattle()
         {
             int currentLevel = GetCurrentLevel();
             BattleConfig battleConfig = GetBattleConfigForLevel(currentLevel);
+            BattleSetup setup = BuildSetup(battleConfig);
 
-            model.Initialize(battleConfig);
+            model.Initialize(setup);
+        }
+
+        private BattleSetup BuildSetup(BattleConfig battleConfig)
+        {
+            var setup = new BattleSetup
+            {
+                Width = battleConfig.width,
+                Height = battleConfig.height
+            };
+
+            foreach (var spawnConfig in battleConfig.enemiesToSpawn)
+            {
+                setup.EnemiesToSpawn.Add(new EnemySpawnRule
+                {
+                    EnemyType = spawnConfig.enemyType.GetSerializedType(),
+                    MinimumAmount = spawnConfig.minimumAmount,
+                    MaximumAmount = spawnConfig.maximumAmount
+                });
+            }
+
+            return setup;
+        }
+
+        private void OnArenaCreated(Arena arena)
+        {
+            ArenaView arenaView = view.CreateArenaView();
+            arenaPresenter = new ArenaPresenter(arena, arenaView);
+            arenaPresenter.Initialize();
+
+            arena.EntitySpawned += OnEntitySpawned;
+        }
+
+        private void OnEntitySpawned(Entity entity)
+        {
+            EntityView entityView = view.CreateEntityView(entity.GetType().Name);
+            entityPresenterFactory.Create(entity, entityView);
         }
     }
 }

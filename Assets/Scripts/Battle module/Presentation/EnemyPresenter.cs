@@ -5,8 +5,19 @@ namespace Battle.Presentation
 {
     public class EnemyPresenter : EntityPresenter
     {
-        public EnemyPresenter(Entity model) : base(model)
+        public EnemyPresenter(Enemy model, EntityView view) : base(model, view)
         {
+            model.BeforeMove += NotifyBeforeMove;
+            model.Damaged += NotifyDamaged;
+        }
+
+        protected override void UnsubscribeFromModel()
+        {
+            base.UnsubscribeFromModel();
+
+            Enemy enemy = GetModel();
+            enemy.BeforeMove -= NotifyBeforeMove;
+            enemy.Damaged -= NotifyDamaged;
         }
 
         public Enemy GetModel()

@@ -5,7 +5,7 @@ namespace Battle.Presentation
 {
     public class PlayerPresenter : EntityPresenter
     {
-        public PlayerPresenter(Entity model) : base(model)
+        public PlayerPresenter(Player model, EntityView view) : base(model, view)
         {
         }
 

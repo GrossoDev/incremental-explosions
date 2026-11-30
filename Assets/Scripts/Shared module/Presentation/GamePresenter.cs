@@ -1,14 +1,17 @@
+using System;
 using Shared.Model;
 
 namespace Shared.Presentation
 {
     public class GamePresenter
     {
-        private Game model;
+        private readonly Game model;
+        private readonly ISaveStorage saveStorage;
 
-        public GamePresenter()
+        public GamePresenter(ISaveStorage saveStorage = null, Game model = null)
         {
-            model = Game.Instance;
+            this.model = model ?? Game.Instance;
+            this.saveStorage = saveStorage;
         }
 
         public int GetBattleCoins()
@@ -64,6 +67,35 @@ namespace Shared.Presentation
         public void Deserialize(string serializedGame)
         {
             model.Deserialize(serializedGame);
+        }
+
+        public void SaveGame()
+        {
+            EnsureSaveStorage();
+            saveStorage.Save(Serialize());
+        }
+
+        public void LoadGame()
+        {
+            EnsureSaveStorage();
+            Deserialize(saveStorage.Load());
+        }
+
+        public void DeleteSavedGame()
+        {
+            EnsureSaveStorage();
+            saveStorage.Delete();
+        }
+
+        public bool DoesSavedGameExist()
+        {
+            return saveStorage != null && saveStorage.Exists();
+        }
+
+        private void EnsureSaveStorage()
+        {
+            if (saveStorage == null)
+                throw new InvalidOperationException("No ISaveStorage configured in GamePresenter.");
         }
     }
 }

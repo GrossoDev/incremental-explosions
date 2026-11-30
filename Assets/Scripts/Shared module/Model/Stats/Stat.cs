@@ -6,6 +6,11 @@ namespace Shared.Model
     {
         protected int level = 1;
 
+        public abstract string SaveKey { get; }
+        public virtual int MinLevel => 1;
+        public virtual int DefaultSavedLevel => 1;
+        public virtual bool IsRequiredInSave => true;
+
         public Stat(int level = 1)
         {
             this.level = level;
@@ -26,9 +31,14 @@ namespace Shared.Model
             return level;
         }
 
+        public void SetLevel(int newLevel)
+        {
+            level = Math.Max(MinLevel, newLevel);
+        }
+
         public void Reset()
         {
-            level = 1;
+            level = DefaultSavedLevel;
         }
 
         public abstract int GetUpgradeCost();

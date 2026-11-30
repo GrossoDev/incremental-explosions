@@ -42,8 +42,7 @@ namespace Trivia.Model
                 available = candidates;
             }
 
-            int randomIndex = UnityEngine.Random.Range(0, available.Count);
-            TriviaQuestion selected = available[randomIndex];
+            TriviaQuestion selected = RandomUtils.GetRandomItem(available);
             usedStatements.Add(selected.GetStatement());
 
             return Task.FromResult(selected);

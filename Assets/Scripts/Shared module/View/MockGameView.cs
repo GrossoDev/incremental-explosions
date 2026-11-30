@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -10,13 +11,21 @@ namespace Shared.View
         [SerializeField] [Min(0)] private int fakeTotalCoins = 0;
         [SerializeField] private string language = "en";
 
-        private void OnEnable()
+        private async void OnEnable()
         {
             StartNewGame();
             gamePresenter.SetBattleCoins(fakeRoundCoins);
             gamePresenter.SetTotalCoins(fakeTotalCoins);
             gamePresenter.SetCurrentLevel(fakeLevel);
-            SetLang().Wait();
+
+            try
+            {
+                await SetLang();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[MockGameView] Failed to set language: {ex.Message}");
+            }
         }
 
         private Task SetLang()

@@ -4,6 +4,8 @@ namespace Shared.Model
 {
     public class DamageStat : Stat
     {
+        public override string SaveKey => "damageStatLevel";
+
         public DamageStat(int level = 1) : base(level) { }
 
         public int GetDamage()

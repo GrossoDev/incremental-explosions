@@ -6,21 +6,23 @@ namespace GameOver.Presentation
     public class GameOverPresenter
     {
         private readonly GameOverView view;
+        private readonly Game game;
 
-        public GameOverPresenter(GameOverView view)
+        public GameOverPresenter(GameOverView view, Game game = null)
         {
             this.view = view;
+            this.game = game ?? Game.Instance;
         }
 
         public void Initialize()
         {
-            bool isVictory = Game.Instance.IsVictory();
+            bool isVictory = game.IsVictory();
             view.ShowResult(isVictory);
         }
 
         public void OnPlayAgain()
         {
-            Game.Instance.NewGame();
+            game.NewGame();
             view.NavigateToBattle();
         }
 

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Shared.Model;
-using Battle.Presentation;
 
 namespace Battle.Model
 {
@@ -18,11 +17,17 @@ namespace Battle.Model
         private long nextAttackTick;
         private LuckStat luckStat;
 
-        protected Enemy(Cell cell, GridDirection direction, CollisionHandlerBase collisionHandler) : base(cell, direction, collisionHandler)
+        public virtual bool IsBoss => false;
+
+        public event Action BeforeMove;
+        public event Action<int> Damaged;
+
+        protected Enemy(Cell cell, GridDirection direction, CollisionHandlerBase collisionHandler, Game game = null)
+            : base(cell, direction, collisionHandler)
         {
             this.maxHealth = 10;
             this.remainingHealth = maxHealth;
-            this.luckStat = Game.Instance.GetStat<LuckStat>();
+            this.luckStat = (game ?? Game.Instance).GetStat<LuckStat>();
 
             RegisterRecurringAction(ProximityCheckIntervalTicks, CheckPlayerInRange);
         }
@@ -60,7 +65,7 @@ namespace Battle.Model
         public virtual void Hurt(int damage)
         {
             remainingHealth = Math.Max(0, remainingHealth - damage);
-            GetPresenter().NotifyDamaged(damage);
+            Damaged?.Invoke(damage);
 
             if (remainingHealth <= 0)
             {
@@ -70,20 +75,8 @@ namespace Battle.Model
 
         public override void MoveToCell(Cell targetCell)
         {
-            GetPresenter().NotifyBeforeMove();
+            BeforeMove?.Invoke();
             base.MoveToCell(targetCell);
-        }
-
-        protected override void CreatePresenter()
-        {
-            this.presenter = new EnemyPresenter(this);
-            presenter.UpdatePosition(occupiedCell.GetPosition());
-            presenter.UpdateDirection(direction);
-        }
-
-        protected EnemyPresenter GetPresenter()
-        {
-            return (EnemyPresenter)presenter;
         }
 
         public void Die()

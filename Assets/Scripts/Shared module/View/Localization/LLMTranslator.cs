@@ -9,6 +9,12 @@ namespace Shared.View
     public class LLMTranslator
     {
         private const string TranslationPrompt = "You are a game localization translator. Translate every item's 'text' into locale '{0}'. Use each item's 'context' to pick accurate tone, grammar, and terminology. Preserve keys exactly as given and keep placeholders like {{0}} or formatting tags intact.";
+        private readonly ILLMProvider llmProvider;
+
+        public LLMTranslator(ILLMProvider llmProvider = null)
+        {
+            this.llmProvider = llmProvider ?? LLMProvider.Instance;
+        }
 
         public async Task<LocalizationTable> TranslateAsync(LocalizationTable defaultTable, string targetLocale)
         {
@@ -16,7 +22,7 @@ namespace Shared.View
 
             try
             {
-                var table = await LLMProvider.Instance.GenerateJsonAsync<LocalizationTable>(request);
+                var table = await llmProvider.GenerateJsonAsync<LocalizationTable>(request);
                 if (table == null || table.entries == null)
                 {
                     Debug.LogError("[LLMTranslator] Failed to deserialize structured output.");

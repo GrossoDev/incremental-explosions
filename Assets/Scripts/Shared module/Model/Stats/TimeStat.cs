@@ -4,6 +4,8 @@ namespace Shared.Model
 {
     public class TimeStat : Stat
     {
+        public override string SaveKey => "timeStatLevel";
+
         public TimeStat(int level = 1) : base(level) { }
 
         public int GetRoundTime()

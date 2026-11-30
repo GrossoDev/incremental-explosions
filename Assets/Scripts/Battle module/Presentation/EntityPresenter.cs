@@ -1,7 +1,6 @@
 using System;
 using Battle.Model;
 using Battle.View;
-using UnityEngine;
 
 namespace Battle.Presentation
 {
@@ -11,10 +10,18 @@ namespace Battle.Presentation
         protected EntityView view;
         private GridToPresenterConverter gridToPresenterConverter = new GridToPresenterConverter();
 
-        public EntityPresenter(Entity model)
+        public EntityPresenter(Entity model, EntityView view)
         {
-            this.model = model;
-            LoadView();
+            this.model = model ?? throw new ArgumentNullException(nameof(model));
+            this.view = view ?? throw new ArgumentNullException(nameof(view));
+            this.view.SetPresenter(this);
+
+            this.model.PositionChanged += UpdatePosition;
+            this.model.DirectionChanged += UpdateDirection;
+            this.model.Destroyed += EntityDestroyed;
+
+            UpdatePosition(this.model.GetPosition());
+            UpdateDirection(this.model.GetDirection());
         }
 
         public void Tick()
@@ -36,18 +43,15 @@ namespace Battle.Presentation
 
         public void EntityDestroyed()
         {
+            UnsubscribeFromModel();
             view.EntityDestroyed();
         }
 
-        private void LoadView()
+        protected virtual void UnsubscribeFromModel()
         {
-            string prefabName = model.GetType().Name;
-            string prefabPath = $"Prefabs/Entities/{prefabName}";
-
-            GameObject prefab = Resources.Load<GameObject>(prefabPath);
-            GameObject viewObject = GameObject.Instantiate(prefab);
-            view = viewObject.GetComponent<EntityView>();
-            view.SetPresenter(this);
+            model.PositionChanged -= UpdatePosition;
+            model.DirectionChanged -= UpdateDirection;
+            model.Destroyed -= EntityDestroyed;
         }
     }
 }

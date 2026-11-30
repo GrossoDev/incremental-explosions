@@ -8,12 +8,14 @@ namespace Tax.Presentation
 {
     public class TaxPresenter
     {
+        private readonly Game game;
         private TaxView view;
         private List<TaxConfig> taxConfigurations;
 
-        public TaxPresenter(TaxView view)
+        public TaxPresenter(TaxView view, Game game = null)
         {
             this.view = view;
+            this.game = game ?? Game.Instance;
         }
 
         public void SetTaxProgression(List<TaxConfig> progression)
@@ -25,7 +27,7 @@ namespace Tax.Presentation
         {
             if (DoesCurrentLevelHaveTax())
             {
-                bool hasEnoughCoinsToPay = GetTax().tax > GetCurrentCoins();
+                bool hasEnoughCoinsToPay = GetCurrentCoins() >= GetTax().tax;
 
                 if (hasEnoughCoinsToPay)
                     view.ShowCanPay();
@@ -41,9 +43,9 @@ namespace Tax.Presentation
         public void PayTax()
         {
             TaxConfig tax = GetTax();
-            int currentCoins = Game.Instance.GetTotalCoins();
+            int currentCoins = game.GetTotalCoins();
 
-            Game.Instance.SetTotalCoins(currentCoins - tax.tax);
+            game.SetTotalCoins(currentCoins - tax.tax);
         }
 
         public TaxConfig GetTax()
@@ -58,6 +60,11 @@ namespace Tax.Presentation
             var nextTax = taxConfigurations.First(tax => tax.level >= currentLevel);
 
             return nextTax;
+        }
+
+        public int GetLevelsUntilNextTax()
+        {
+            return GetNextTax().level - GetCurrentLevel();
         }
 
         public bool DoesLevelHaveTax(int level)
@@ -84,12 +91,12 @@ namespace Tax.Presentation
 
         public int GetCurrentLevel()
         {
-            return Game.Instance.GetCurrentLevel();
+            return game.GetCurrentLevel();
         }
 
         public int GetCurrentCoins()
         {
-            return Game.Instance.GetTotalCoins();
+            return game.GetTotalCoins();
         }
     }
 }
