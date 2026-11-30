@@ -71,12 +71,20 @@ namespace Trivia.Model
 
         private static string BuildQuestionPrompt(int difficulty)
         {
+            string levelLabel = difficulty <= 15
+                ? "muy fácil"
+                : difficulty <= 35
+                    ? "fácil"
+                    : "intermedia pero accesible";
+
             string history = recentQuestions.Count > 0
                 ? $" Evita repetir estos temas o preguntas ya hechas: {string.Join(" | ", recentQuestions)}."
                 : "";
 
-            return $"Genera una pregunta de trivia original de cultura general Argentina (historia, geografía, música, deportes, costumbres, cine o literatura) " +
-                   $"con dificultad {difficulty} en una escala de 1 (muy fácil) a 50 (muy difícil), con exactamente 4 opciones y correctOptionIndex entre 0 y 3.{history}";
+            return $"Genera una pregunta de trivia entretenida y accesible sobre cultura general Argentina pensada para estudiantes universitarios jóvenes, con dificultad {levelLabel}. " +
+                   "Usa temas muy conocidos y cotidianos (fútbol y la Selección, provincias y geografía básica, comidas y costumbres típicas, rock nacional o música muy popular, cine/TV famosos, historia escolar básica como 25 de Mayo, 9 de Julio, San Martín o Belgrano). " +
+                   "Evita por completo datos rebuscados, artistas o músicos viejos poco conocidos, obras literarias oscuras, premios menores o años hiperespecíficos. " +
+                   $"Devuelve exactamente 4 opciones cortas y claras, con una sola respuesta correcta y correctOptionIndex entre 0 y 3.{history}";
         }
 
         private static void RegisterRecentQuestion(string statement)

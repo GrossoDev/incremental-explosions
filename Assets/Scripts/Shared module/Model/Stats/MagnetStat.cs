@@ -3,7 +3,7 @@ namespace Shared.Model
     public class MagnetStat : Stat
     {
         private const int MaxLevel = 1;
-        private const int UpgradeCost = 5000;
+        private const int UpgradeCost = 3000;
 
         public override string SaveKey => "magnetStatLevel";
         public override int MinLevel => 0;
