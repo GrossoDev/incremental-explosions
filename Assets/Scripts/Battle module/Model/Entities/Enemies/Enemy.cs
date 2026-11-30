@@ -62,6 +62,21 @@ namespace Battle.Model
             return false;
         }
 
+        public int GetMaxHealth()
+        {
+            return maxHealth;
+        }
+
+        public int GetRemainingHealth()
+        {
+            return remainingHealth;
+        }
+
+        public float GetHealthRatio()
+        {
+            return maxHealth > 0 ? (float)remainingHealth / maxHealth : 0f;
+        }
+
         public virtual void Hurt(int damage)
         {
             remainingHealth = Math.Max(0, remainingHealth - damage);

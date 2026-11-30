@@ -12,7 +12,7 @@ namespace Shared.Model
         public float GetLightRange()
         {
             int effectiveLevel = Math.Max(1, level);
-            return Math.Min(22f, 4.5f + 17.5f * (1f - (float)Math.Exp(-0.12 * (effectiveLevel - 1))));
+            return Math.Min(16f, 4.0f + 12.0f * (1f - (float)Math.Exp(-0.08 * (effectiveLevel - 1))));
         }
 
         public float GetLightIntensity()

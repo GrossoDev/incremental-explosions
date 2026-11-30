@@ -40,8 +40,14 @@ namespace Battle.Presentation
             GetView().PlayAfterMoveAnimation();
         }
 
+        public float GetHealthRatio()
+        {
+            return GetModel().GetHealthRatio();
+        }
+
         public void NotifyDamaged(int damage)
         {
+            GetView().UpdateHealth(GetHealthRatio());
             GetView().PlayDamageAnimation(damage);
         }
     }

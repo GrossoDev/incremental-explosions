@@ -55,9 +55,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 6
       maximumAmount: 10
-    - displayName: 'AlienUndercover: between 2 and 5'
+    - displayName: 'Ghost: between 2 and 5'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 2
       maximumAmount: 5
@@ -77,9 +77,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 6
       maximumAmount: 10
-    - displayName: 'AlienUndercover: between 3 and 6'
+    - displayName: 'Ghost: between 3 and 6'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 6
@@ -105,9 +105,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 5
       maximumAmount: 9
-    - displayName: 'AlienUndercover: between 3 and 6'
+    - displayName: 'Ghost: between 3 and 6'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 6
@@ -139,9 +139,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 5
       maximumAmount: 8
-    - displayName: 'AlienUndercover: between 3 and 6'
+    - displayName: 'Ghost: between 3 and 6'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 6
@@ -179,9 +179,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 4
       maximumAmount: 7
-    - displayName: 'AlienUndercover: between 3 and 5'
+    - displayName: 'Ghost: between 3 and 5'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 5
@@ -225,9 +225,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 4
       maximumAmount: 6
-    - displayName: 'AlienUndercover: between 3 and 5'
+    - displayName: 'Ghost: between 3 and 5'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 5
@@ -255,9 +255,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 2
       maximumAmount: 4
-    - displayName: 'AlienGrunt: between 3 and 6'
+    - displayName: 'Zombie: between 3 and 6'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienGrunt, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Zombie, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 6
@@ -277,9 +277,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 6
-    - displayName: 'AlienUndercover: between 3 and 5'
+    - displayName: 'Ghost: between 3 and 5'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 5
@@ -307,9 +307,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 2
       maximumAmount: 4
-    - displayName: 'AlienGrunt: between 3 and 6'
+    - displayName: 'Zombie: between 3 and 6'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienGrunt, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Zombie, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 6
@@ -335,9 +335,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 4
       maximumAmount: 6
-    - displayName: 'AlienUndercover: between 3 and 6'
+    - displayName: 'Ghost: between 3 and 6'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienUndercover, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Ghost, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 6
@@ -365,9 +365,9 @@ MonoBehaviour:
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 3
       maximumAmount: 5
-    - displayName: 'AlienGrunt: between 4 and 7'
+    - displayName: 'Zombie: between 4 and 7'
       enemyType:
-        assemblyQualifiedName: Battle.Model.AlienGrunt, Assembly-CSharp, Version=0.0.0.0,
+        assemblyQualifiedName: Battle.Model.Zombie, Assembly-CSharp, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       minimumAmount: 4
       maximumAmount: 7

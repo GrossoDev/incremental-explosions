@@ -7,6 +7,13 @@ namespace Battle.Presentation
     {
         public PlayerPresenter(Player model, EntityView view) : base(model, view)
         {
+            model.Attacked += NotifyAttacked;
+        }
+
+        protected override void UnsubscribeFromModel()
+        {
+            base.UnsubscribeFromModel();
+            GetModel().Attacked -= NotifyAttacked;
         }
 
         public void GoUp()
@@ -34,6 +41,11 @@ namespace Battle.Presentation
             return (Player)model;
         }
 
+        private PlayerView GetView()
+        {
+            return (PlayerView)view;
+        }
+
         public float GetTorchRange()
         {
             return GetModel().GetTorchRange();
@@ -42,6 +54,16 @@ namespace Battle.Presentation
         public float GetTorchIntensity()
         {
             return GetModel().GetTorchIntensity();
+        }
+
+        public bool IsStunned()
+        {
+            return GetModel().IsStunned();
+        }
+
+        public void NotifyAttacked()
+        {
+            GetView().PlayAttackAnimation();
         }
     }
 }

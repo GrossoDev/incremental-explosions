@@ -1,10 +1,10 @@
 namespace Battle.Model
 {
-    public class AlienUndercover : Enemy
+    public class Ghost : Enemy
     {
         private int ticksBetweenMoves = 22;
 
-        public AlienUndercover(Cell cell, GridDirection direction) : base(cell, direction, new AlienUndercoverCollisionHandler())
+        public Ghost(Cell cell, GridDirection direction) : base(cell, direction, new GhostCollisionHandler())
         {
             this.maxHealth = 25;
             this.remainingHealth = maxHealth;

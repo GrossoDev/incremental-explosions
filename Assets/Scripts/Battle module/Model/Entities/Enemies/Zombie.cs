@@ -1,16 +1,16 @@
 namespace Battle.Model
 {
-    public class AlienGrunt : Enemy
+    public class Zombie : Enemy
     {
         private int ticksBetweenMoves = 30;
         private int coinsToSteal = 10;
 
-        public AlienGrunt(Cell cell, GridDirection direction) : base(cell, direction, new EnemyCollisionHandler())
+        public Zombie(Cell cell, GridDirection direction) : base(cell, direction, new EnemyCollisionHandler())
         {
             this.maxHealth = 35;
             this.remainingHealth = maxHealth;
             this.valueOnDeath = 350;
-            this.attackCooldownInTicks = 100;
+            this.attackCooldownInTicks = 75;
 
             RegisterRecurringAction(ticksBetweenMoves, MoveRandomly);
         }

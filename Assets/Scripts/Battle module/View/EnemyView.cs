@@ -33,6 +33,7 @@ namespace Battle.View
         public event Action BeforeMove;
         public event Action AfterMove;
         public event Action<int> Damaged;
+        public event Action<float> HealthChanged;
 
         private bool isMoving;
 
@@ -43,6 +44,12 @@ namespace Battle.View
 
             if (legacyAnimation == null)
                 legacyAnimation = GetComponentInChildren<Animation>();
+        }
+
+        private void Start()
+        {
+            if (GetComponentInChildren<EnemyHealthBarView>() == null)
+                gameObject.AddComponent<EnemyHealthBarView>();
         }
 
         protected override void Update()
@@ -102,6 +109,11 @@ namespace Battle.View
             PlayLegacyClip(damageClipName);
             Damaged?.Invoke(damage);
             onDamaged?.Invoke(damage);
+        }
+
+        public void UpdateHealth(float healthRatio)
+        {
+            HealthChanged?.Invoke(healthRatio);
         }
 
         private void SetAnimatorBool(string parameterName, bool value)

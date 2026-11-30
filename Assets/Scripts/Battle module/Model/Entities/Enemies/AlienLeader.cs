@@ -10,7 +10,7 @@ namespace Battle.Model
             this.maxHealth = 60;
             this.remainingHealth = maxHealth;
             this.valueOnDeath = 450;
-            this.attackCooldownInTicks = 125;
+            this.attackCooldownInTicks = 95;
 
             RegisterRecurringAction(ticksBetweenMoves, MoveRandomly);
         }

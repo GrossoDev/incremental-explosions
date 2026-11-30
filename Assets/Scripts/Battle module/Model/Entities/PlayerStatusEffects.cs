@@ -10,10 +10,16 @@ namespace Battle.Model
         private long nextAllowedMoveTick;
         private long invertedControlsUntilTick;
         private long torchExtinguishedUntilTick;
+        private long stunnedUntilTick;
 
         public void ApplySlow(long currentTick, int durationInTicks)
         {
             slowUntilTick = Math.Max(slowUntilTick, currentTick + durationInTicks);
+        }
+
+        public void ApplyStun(long currentTick, int durationInTicks)
+        {
+            stunnedUntilTick = Math.Max(stunnedUntilTick, currentTick + durationInTicks);
         }
 
         public void InvertControls(long currentTick, int durationInTicks)
@@ -26,6 +32,11 @@ namespace Battle.Model
             torchExtinguishedUntilTick = Math.Max(torchExtinguishedUntilTick, currentTick + durationInTicks);
         }
 
+        public bool IsStunned(long currentTick)
+        {
+            return currentTick < stunnedUntilTick;
+        }
+
         public bool IsTorchExtinguished(long currentTick)
         {
             return currentTick < torchExtinguishedUntilTick;
@@ -33,6 +44,9 @@ namespace Battle.Model
 
         public bool TryConsumeMoveAllowance(long currentTick)
         {
+            if (IsStunned(currentTick))
+                return false;
+
             if (currentTick >= slowUntilTick)
                 return true;
 

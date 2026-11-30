@@ -35,10 +35,14 @@ namespace Battle.View
         private void FitCameraToArena(int width, int height)
         {
             GameObject cameraGO = GameObject.FindGameObjectWithTag("MainCamera");
-            Camera camera = cameraGO.GetComponent<Camera>();
+            if (cameraGO == null)
+                return;
 
-            camera.transform.position = new Vector3(width / 2f, 0, height / 2f) + cameraOffset;
-            camera.orthographicSize = Mathf.Max(width / 2f, height / 2f);
+            BattleCameraFollowView cameraFollow = cameraGO.GetComponent<BattleCameraFollowView>();
+            if (cameraFollow == null)
+                cameraFollow = cameraGO.AddComponent<BattleCameraFollowView>();
+
+            cameraFollow.ConfigureArena(width, height, cameraOffset.y);
         }
     }
 }

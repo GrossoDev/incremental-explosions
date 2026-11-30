@@ -17,6 +17,8 @@ namespace Battle.Model
         private Game game;
         private readonly PlayerStatusEffects statusEffects = new PlayerStatusEffects();
 
+        public event Action Attacked;
+
         public Player(Cell cell, GridDirection direction, Game game = null) : base(cell, direction, new PlayerCollisionHandler())
         {
             this.game = game ?? Game.Instance;
@@ -47,6 +49,16 @@ namespace Battle.Model
         public void ApplySlow(int durationInTicks)
         {
             statusEffects.ApplySlow(ticksElapsedSinceSpawn, durationInTicks);
+        }
+
+        public void ApplyStun(int durationInTicks)
+        {
+            statusEffects.ApplyStun(ticksElapsedSinceSpawn, durationInTicks);
+        }
+
+        public bool IsStunned()
+        {
+            return statusEffects.IsStunned(ticksElapsedSinceSpawn);
         }
 
         public void InvertControls(int durationInTicks)
@@ -152,6 +164,9 @@ namespace Battle.Model
 
         private void AttackTick()
         {
+            if (statusEffects.IsStunned(ticksElapsedSinceSpawn))
+                return;
+
             int ticksBetweenAttacks = speedStat.GetTicksBetweenAttacks();
 
             if (ticksSinceLastAttack >= ticksBetweenAttacks)
@@ -173,6 +188,7 @@ namespace Battle.Model
             int fireRadius = radiusStat.GetRadius();
 
             Fire fire = new Fire(cell, GridDirection.None, fireDamage, fireRadius);
+            Attacked?.Invoke();
         }
 
         public void MoveInDirection(GridDirection direction)

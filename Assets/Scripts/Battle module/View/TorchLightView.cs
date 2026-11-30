@@ -17,16 +17,36 @@ namespace Battle.View
         [SerializeField] private Color darkFlameColor = new Color(1f, 0.45f, 0.12f);
         [SerializeField] private Color brightFlameColor = new Color(1f, 0.78f, 0.35f);
 
+        public static TorchLightView ActiveInstance { get; private set; }
+
         private Light torchLight;
         private Vector3 baseLocalPosition;
         private float noiseOffset;
 
         private void Awake()
         {
+            ActiveInstance = this;
             torchLight = GetComponent<Light>();
             torchLight.renderMode = LightRenderMode.ForcePixel;
             baseLocalPosition = transform.localPosition;
             noiseOffset = Random.Range(0f, 100f);
+        }
+
+        private void OnDestroy()
+        {
+            if (ActiveInstance == this)
+                ActiveInstance = null;
+        }
+
+        public bool IsPositionInRange(Vector3 worldPosition)
+        {
+            if (torchLight == null || baseIntensity <= 0f || torchLight.intensity <= 0.01f)
+                return false;
+
+            Vector3 delta = worldPosition - transform.position;
+            delta.y = 0f;
+            float range = torchLight.range;
+            return delta.sqrMagnitude <= range * range;
         }
 
         public void SetLightProfile(float range, float intensity)
